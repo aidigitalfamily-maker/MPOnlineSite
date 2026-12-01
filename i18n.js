@@ -31,6 +31,8 @@
     'Owner removed money': 'मालिक ने पैसे निकाले', 'Start today with': 'आज की शुरुआत', 'Change since start of day': 'आज की शुरुआत से बदलाव',
     'Owner took profit after closing': 'बंद करने के बाद मालिक ने मुनाफ़ा निकाला', '(not profit)': '(मुनाफ़ा नहीं)',
     'Log profit taken': 'निकाला गया मुनाफ़ा लिखें',
+    'More ▾': 'और ▾', 'Less ▴': 'कम ▴',
+    'Daily entries': 'दैनिक एंट्री', 'Money given': 'दिए गए पैसे', 'Backup': 'बैकअप',
     'Copy for AI': 'AI के लिए कॉपी करें', 'Download for AI': 'AI के लिए डाउनलोड करें',
     'SBI transaction details': 'SBI लेन-देन विवरण', 'MP Online transaction details': 'MP Online लेन-देन विवरण',
     'Fino transaction details': 'Fino लेन-देन विवरण', 'Notes / expenses / remarks': 'नोट्स / खर्च / टिप्पणी',
