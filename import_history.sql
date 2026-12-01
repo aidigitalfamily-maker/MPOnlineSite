@@ -5,7 +5,8 @@
 --  * One entry per date (the last row of that date). Test rows from 29/10 are skipped.
 --  * Total = SBI + MP Online + Fino + Cash (17/11 and 28/11 differ from the sheet's own total).
 --  * Long SBI / MP Online pastes are not imported; the Fino shorthand is kept in "Fino history".
---  * 23/11: +10000 and 27/11: -10000 are recorded as owner money added/removed (not profit) - please check.
+--  * Owner money moves are logged on the day BEFORE they show up (they happen after that day's closing):
+--    21/11: +10000 added (shows on 23/11), 26/11: -10000 moved to new bank (shows on 27/11). Not profit - please check.
 --  * 28/11: "700 caish lena hai akash kushwaha" is added as Money given out (not returned).
 --  * November expenses from the notes are added as expenses paid from shop money.
 begin;
@@ -42,12 +43,12 @@ v(d, t, sbi, mp, fino, cash, adj, remarks, fino_tx) as (values
   ('2026-11-18','20:14:32', 3559, 238, 2371, 4840,      0, null, '2000+300+800 -3700'),
   ('2026-11-19','19:02:51', 4121, 238, 4025, 2555,      0, '800 INDU SALRY ADVANCE', '150+1500'),
   ('2026-11-20','20:14:12', 8489, 238,   35, 1750,      0, null, '4500+2000+1500+1000+-13000'),
-  ('2026-11-21','20:17:40', 7676, 238,  118, 2500,      0, null, '100+5000+1000+500+3000+-5000-1400-118'),
-  ('2026-11-23','19:54:49',16386, 238,   63, 4200,  10000, 'Imported: +10000 treated as owner money added (not profit) - please check', '2000+150+800 -2100-900'),
+  ('2026-11-21','20:17:40', 7676, 238,  118, 2500,  10000, 'Imported: +10000 added by owner after this closing (balance jumps on 23/11) - not profit, please check', '100+5000+1000+500+3000+-5000-1400-118'),
+  ('2026-11-23','19:54:49',16386, 238,   63, 4200,      0, null, '2000+150+800 -2100-900'),
   ('2026-11-24','19:43:12',11338, 238, 4722, 4800,      0, null, '200+3000+1450'),
   ('2026-11-25','20:16:36',15411, 238,   16, 1000,      0, null, '2000+-4700-2000'),
-  ('2026-11-26','20:16:05',16446, 238,   16, 1140,      0, null, null),
-  ('2026-11-27','21:16:25', 5201, 238,   16, 1100, -10000, '10000 hold  balance 6446 --0> trasfar to new bank balance 5201........................1127  bijly bil    advocate 2000 advance salry indu 1500', null),
+  ('2026-11-26','20:16:05',16446, 238,   16, 1140, -10000, 'Imported: -10000 moved to new bank after this closing (see 27/11 note) - not profit, please check', null),
+  ('2026-11-27','21:16:25', 5201, 238,   16, 1100,      0, '10000 hold  balance 6446 --0> trasfar to new bank balance 5201........................1127  bijly bil    advocate 2000 advance salry indu 1500', null),
   ('2026-11-28','20:04:44', 3831, 238,   16, 1870,      0, '700 caish lena hai akash kushwaha', null)
 )
 insert into public.daily_entries
