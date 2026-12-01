@@ -12,7 +12,7 @@ window.APP_CONFIG = {
       'MPOnline / YESB / paytm-3146 = SBI money added to the MP Online wallet (internal).',
       'ARCHIT / architg160 and Mrs ANJA... / Anjana = the owners\' own money in or out (top-up or profit taken, not a customer).',
       'EXCESS DB ATM, ATM DECLINE CHARGE = bank charges (shop expense, not a customer).',
-      'NOT YET CONFIRMED by the owner - list these separately with your best guess: PANDIT S / BRCO941.SB / INTEN, SPECTRA RESEARCH SERVICES, Railway / sbiepay, Euronet / gpayrechar, Indrapal / fino.70891.'
+      'PANDIT S / BRCO941.SB / INTEN, SPECTRA RESEARCH SERVICES, Railway / sbiepay, Euronet / gpayrechar and Indrapal / fino.70891 are WORK transactions done for customers (confirmed by owner). Count them as customer work: ticket bookings, applications and similar services as "other work", small payments/recharges as customer transactions.'
     ]
   }
 };

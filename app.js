@@ -97,7 +97,7 @@
   '1. For SBI and Fino: number of customer transactions, number of internal transfers / owner movements / bank charges you excluded, and number of "other work" items. For MP Online: number of services and total actual commission. Use only transactions dated '+bd+'.',
   `2. Expected profit from these transactions (SBI + Fino customer transactions × ${money(SHOP.rate_tx)} + other work × ${money(SHOP.rate_other)} + MP Online actual commission).`,
   '3. Compare with the profit from balances. The difference is roughly cash work (photocopy, lamination). Say whether that amount looks reasonable for a small photocopy shop for one day, or suspicious.',
-  '4. Anything unusual: duplicates, unusually large amounts, failed or reversed transactions, and every "not yet confirmed" pattern you found with your best guess of what it is.',
+  '4. Anything unusual: duplicates, unusually large amounts, failed or reversed transactions, and any lines you could not classify.',
   '5. End with one line: "Approx profit today: ₹X (transactions ₹Y + cash work about ₹Z)".'].join('\n');}
  const ENTRY_SPEC=[['business_date','Date','date',1],['sbi','SBI','number'],['mp_online','MP Online','number'],['fino','Fino','number'],['cash','Cash','number'],['profit_taken','Profit owner took after this closing','number'],['owner_adjustment','Other money owner added (+) / removed (−) after this closing, not profit','signed'],['sbi_tx','SBI transaction history (paste)','textarea'],['mp_tx','MP Online transaction history (paste)','textarea'],['fino_tx','Fino transaction history (paste)','textarea'],['remarks','Notes / expenses / remarks','textarea']];
  const GIVEN_SPEC=[['person_name','Given to (person)','text',1],['amount','Amount (₹)','number',1],['note','Note (optional)','text']];
