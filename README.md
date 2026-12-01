@@ -26,7 +26,7 @@ The anon key is intended to be public in a browser app; database access is restr
 3. `schema_v2.sql` – profit taken field
 4. `schema_v3.sql` – owner expenses (monthly)
 5. `schema_v4.sql` – owner delete (per record and backup & reset)
-6. `schema_v5.sql` – expected cash (cash check) and one entry per worker per date
+6. `schema_v5.sql` – one entry per worker per date
 
 ## 2. Deploy free on GitHub Pages
 1. Create a GitHub repository, e.g. `daily-shop-ledger`.
