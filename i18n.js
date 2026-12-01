@@ -1,0 +1,90 @@
+// English / Hindi toggle. Text on the page is written in English; when Hindi is chosen,
+// any text that exactly matches a key below is swapped for its Hindi version (including text added later).
+(function () {
+  let lang = 'en';
+  try { lang = localStorage.getItem('lang') || 'en'; } catch (e) {}
+  const D = {
+    'Daily Shop Ledger': 'दैनिक दुकान खाता',
+    'Daily balances · review · approval': 'दैनिक बैलेंस · जाँच · मंज़ूरी',
+    'Sign out': 'साइन आउट', 'Sign in': 'साइन इन', 'Email': 'ईमेल', 'Password': 'पासवर्ड',
+    'Signing in…': 'साइन इन हो रहा है…', 'Signed in.': 'साइन इन हो गया।',
+    'Hello': 'नमस्ते', 'Owner dashboard': 'मालिक डैशबोर्ड', 'Worker dashboard': 'कर्मचारी डैशबोर्ड',
+    '+ New daily entry': '+ नई दैनिक एंट्री', 'Daily balance entry': 'दैनिक बैलेंस एंट्री',
+    'Correct and resubmit entry': 'सुधार कर दोबारा भेजें',
+    'Entry date': 'एंट्री की तारीख', 'Date': 'तारीख',
+    'Account balances (₹)': 'खातों का बैलेंस (₹)', 'Cash': 'नकद', 'Cash (counted)': 'नकद (गिना हुआ)',
+    'Expected cash as per register (optional)': 'रजिस्टर के अनुसार नकद (वैकल्पिक)',
+    'Profit taken from shop today (₹)': 'आज दुकान से निकाला गया मुनाफ़ा (₹)',
+    '0 if none': 'नहीं तो 0',
+    'Remaining balance (calculated: SBI + MP Online + Fino + Cash)': 'बचा हुआ बैलेंस (SBI + MP Online + Fino + नकद)',
+    'Transactions and notes': 'लेन-देन और नोट्स',
+    'SBI transaction details': 'SBI लेन-देन विवरण', 'MP Online transaction details': 'MP Online लेन-देन विवरण',
+    'Fino transaction details': 'Fino लेन-देन विवरण', 'Notes / expenses / remarks': 'नोट्स / खर्च / टिप्पणी',
+    'Date, amount, transaction reference...': 'तारीख, रकम, लेन-देन संदर्भ...',
+    'Submit for approval': 'मंज़ूरी के लिए भेजें', 'Cancel': 'रद्द करें',
+    'My submissions': 'मेरी एंट्रियाँ', 'Money given out': 'दिए गए पैसे',
+    'Note down money you gave to someone. When it comes back, tap "Mark returned"; the owner will then confirm.': 'किसी को दिए गए पैसे यहाँ लिखें। पैसे वापस आने पर "वापस मिला" दबाएँ; फिर मालिक पुष्टि करेंगे।',
+    'Given to (person)': 'किसे दिया (नाम)', 'Name': 'नाम', 'Amount (₹)': 'रकम (₹)', 'Amount': 'रकम',
+    'Note (optional)': 'नोट (वैकल्पिक)', 'Reason / details': 'कारण / विवरण', 'Note': 'नोट',
+    'Save': 'सेव करें', 'My records': 'मेरे रिकॉर्ड', 'Mark returned': 'वापस मिला',
+    'not returned': 'वापस नहीं मिला', 'returned - awaiting owner': 'वापस मिला - मालिक की पुष्टि बाकी', 'all done': 'पूरा हुआ',
+    'submitted': 'भेजा गया', 'correction required': 'सुधार ज़रूरी', 'approved': 'मंज़ूर',
+    'Owner remark:': 'मालिक की टिप्पणी:', 'Owner feedback:': 'मालिक की टिप्पणी:',
+    'Edit and resubmit': 'सुधारें और दोबारा भेजें', 'Profit taken:': 'निकाला गया मुनाफ़ा:',
+    'Given': 'दिया', 'Returned': 'वापस', 'Settled': 'पूरा',
+    'Enter at least one balance.': 'कम से कम एक बैलेंस भरें।', 'Saving…': 'सेव हो रहा है…',
+    'Submitted for owner approval.': 'मालिक की मंज़ूरी के लिए भेज दिया।',
+    'No submissions yet.': 'अभी तक कोई एंट्री नहीं।', 'Saved.': 'सेव हो गया।',
+    'Enter the person and an amount above 0.': 'नाम और 0 से ज़्यादा रकम भरें।',
+    'No records yet.': 'अभी कोई रिकॉर्ड नहीं।',
+    'Cash matches': 'नकद सही है', 'Cash short by': 'नकद कम है', 'Cash extra by': 'नकद ज़्यादा है',
+    'Date cannot be in the future.': 'तारीख आगे की नहीं हो सकती।',
+    'You already submitted an entry for this date': 'इस तारीख की एंट्री पहले ही भेजी जा चुकी है',
+    'If it needs changes, ask the owner to send it back for correction.': 'बदलाव चाहिए तो मालिक से सुधार के लिए वापस भेजने को कहें।',
+    'Dashboard': 'डैशबोर्ड', 'Download all (JSON for AI)': 'सब डाउनलोड करें (AI के लिए JSON)',
+    'Entries CSV': 'एंट्री CSV', 'Money given CSV': 'दिए गए पैसे CSV', 'Expenses CSV': 'खर्च CSV',
+    'Expenses': 'खर्च', 'Month': 'महीना', 'Category': 'श्रेणी', 'Paid from': 'किससे भुगतान', 'Add expense': 'खर्च जोड़ें',
+    'Rent': 'किराया', 'Electricity': 'बिजली', 'Internet / Phone': 'इंटरनेट / फ़ोन', 'Salary': 'वेतन',
+    'Supplies / Stationery': 'सामान / स्टेशनरी', 'Repairs': 'मरम्मत', 'Tea / Food': 'चाय / खाना', 'Travel': 'यात्रा', 'Other': 'अन्य',
+    'Shop money (already in balances)': 'दुकान का पैसा (बैलेंस में शामिल)', "Owner's own pocket": 'मालिक की अपनी जेब',
+    'Shop money': 'दुकान का पैसा', "Owner's pocket": 'मालिक की जेब', 'Details': 'विवरण',
+    'All': 'सभी', 'Pending review': 'जाँच बाकी', 'Corrections': 'सुधार', 'Approved': 'मंज़ूर',
+    'Not returned': 'वापस नहीं मिला', 'Returned (confirm)': 'वापस मिला (पुष्टि करें)', 'All done': 'पूरा हुआ', 'Not received': 'नहीं मिला',
+    'Approve & lock': 'मंज़ूर करें और लॉक करें', 'Request correction': 'सुधार माँगें', 'Reopen for correction': 'सुधार के लिए फिर खोलें',
+    'See more details': 'पूरी जानकारी देखें', 'Hide details': 'जानकारी छुपाएँ', 'Edit': 'बदलें', 'Download': 'डाउनलोड', 'Delete': 'हटाएँ',
+    'Save changes': 'बदलाव सेव करें',
+    'Latest balance': 'ताज़ा बैलेंस', 'Profit taken (month)': 'निकाला गया मुनाफ़ा (महीना)', 'Est. profit (month)': 'अनुमानित मुनाफ़ा (महीना)',
+    'Expenses (month)': 'खर्च (महीना)', 'Money out with people': 'लोगों के पास पैसे', 'Cash difference (month)': 'नकद अंतर (महीना)',
+    'Balance': 'बैलेंस', 'Profit taken': 'निकाला गया मुनाफ़ा', 'Est. profit': 'अनुमानित मुनाफ़ा', 'Cash diff': 'नकद अंतर',
+    'Last 7 days': 'पिछले 7 दिन', 'By month': 'महीने के अनुसार',
+    'Backup & reset': 'बैकअप और रीसेट', 'Download full backup': 'पूरा बैकअप डाउनलोड करें', 'Delete old data': 'पुराना डेटा हटाएँ',
+    'No entries in this view.': 'इस सूची में कोई एंट्री नहीं।', 'No records in this view.': 'इस सूची में कोई रिकॉर्ड नहीं।',
+    'No entries yet.': 'अभी कोई एंट्री नहीं।', 'No expenses yet.': 'अभी कोई खर्च नहीं।', 'Loading…': 'लोड हो रहा है…'
+  };
+  window.LANG = lang;
+  window.T = s => (lang === 'hi' && D[s]) || s;
+  function tr(root) {
+    if (lang !== 'hi' || !root) return;
+    const nodes = [];
+    if (root.nodeType === 3) nodes.push(root);
+    else if (root.nodeType === 1) {
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) nodes.push(n);
+      [root, ...root.querySelectorAll('[placeholder]')].forEach(e => {
+        const p = e.getAttribute && e.getAttribute('placeholder');
+        if (p && D[p]) e.setAttribute('placeholder', D[p]);
+      });
+    }
+    nodes.forEach(n => { const s = n.nodeValue, t = s.trim(); if (t && D[t]) n.nodeValue = s.replace(t, D[t]); });
+  }
+  const btn = document.getElementById('langBtn');
+  if (btn) {
+    btn.textContent = lang === 'hi' ? 'English' : 'हिंदी';
+    btn.onclick = () => { try { localStorage.setItem('lang', lang === 'hi' ? 'en' : 'hi'); } catch (e) {} location.reload(); };
+  }
+  if (lang === 'hi') {
+    document.documentElement.lang = 'hi';
+    tr(document.body);
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(tr))).observe(document.body, { childList: true, subtree: true });
+  }
+})();

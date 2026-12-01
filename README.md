@@ -20,6 +20,14 @@ Free tiers have quotas and can change. Supabase Free projects may pause after in
 
 The anon key is intended to be public in a browser app; database access is restricted by Row Level Security. Never put a Supabase `service_role` key in this website.
 
+### Database scripts (run in this order in Supabase > SQL Editor)
+1. `schema.sql` – base tables, roles, approval flow
+2. `schema_given.sql` – money given out (given → returned → all done)
+3. `schema_v2.sql` – profit taken field
+4. `schema_v3.sql` – owner expenses (monthly)
+5. `schema_v4.sql` – owner delete (per record and backup & reset)
+6. `schema_v5.sql` – expected cash (cash check) and one entry per worker per date
+
 ## 2. Deploy free on GitHub Pages
 1. Create a GitHub repository, e.g. `daily-shop-ledger`.
 2. Upload `index.html`, `app.js`, and `config.js` (do not upload secrets other than the public anon key; it is designed to be public). Keep `schema.sql` and this README for your records.
