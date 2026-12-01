@@ -28,6 +28,9 @@
  if(owner&&status==='submitted'){const b=document.createElement('div');b.className='actions';b.innerHTML='<button class="btn" data-act="approve">Approve & lock</button><button class="btn secondary" data-act="correct">Request correction</button>';b.querySelector('[data-act=approve]').onclick=()=>review(r,'approved','');b.querySelector('[data-act=correct]').onclick=()=>{const note=prompt('What should the worker correct?');if(note?.trim())review(r,'correction_required',note.trim());};el.appendChild(b);}
  if(owner&&status==='approved'){const b=document.createElement('div');b.className='actions';b.innerHTML='<button class="btn secondary">Reopen for correction</button>';b.firstChild.onclick=()=>{const note=prompt('Reason for reopening (visible to worker):');if(note?.trim())review(r,'correction_required',note.trim());};el.appendChild(b);}
  if(!owner&&status==='correction_required'){const b=document.createElement('div');b.className='actions';b.innerHTML='<button class="btn">Edit and resubmit</button>';b.firstChild.onclick=()=>edit(r);el.appendChild(b);}
+ if(owner){const a=document.createElement('div');a.className='actions';a.innerHTML='<button class="btn" data-a="cp">Copy for AI</button><button class="btn secondary" data-a="dt">Download for AI</button>';const cp=a.querySelector('[data-a=cp]');
+  cp.onclick=async()=>{cp.disabled=true;try{const txt=await aiText(r);try{await navigator.clipboard.writeText(txt);cp.textContent='Copied ✓ – paste into ChatGPT / Claude';}catch(e){dl('ai-check-'+r.business_date+'.txt',txt,'text/plain');cp.textContent='Copy blocked – downloaded instead';}}catch(e){alert(e.message);}cp.disabled=false;};
+  a.querySelector('[data-a=dt]').onclick=async()=>{try{dl('ai-check-'+r.business_date+'.txt',await aiText(r),'text/plain');}catch(e){alert(e.message);}};el.appendChild(a);}
  if(owner)ownerTools(el,`<b>Submitted by:</b> ${esc(names[r.created_by]||'-')}<br><b>Business date:</b> ${esc(r.business_date)}<br><b>SBI:</b> ${money(r.sbi)} · <b>MP Online:</b> ${money(r.mp_online)} · <b>Fino:</b> ${money(r.fino)} · <b>Cash:</b> ${money(r.cash)}<br><b>Profit taken:</b> ${money(r.profit_taken)}<br><b>SBI details:</b> ${esc(r.sbi_tx)||'-'}<br><b>MP Online details:</b> ${esc(r.mp_tx)||'-'}<br><b>Fino details:</b> ${esc(r.fino_tx)||'-'}<br><b>Remarks:</b> ${esc(r.remarks)||'-'}<br><b>Last updated:</b> ${new Date(r.updated_at).toLocaleString('en-IN')}${r.approved_at?'<br><b>Approved:</b> '+new Date(r.approved_at).toLocaleString('en-IN'):''}`,{...r,submitted_by:names[r.created_by]||null},'entry-'+r.business_date+'.json','daily_entries',ENTRY_SPEC);
  return el;}
  function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -54,7 +57,33 @@
  // ---- Owner: names, details/download, dashboard ----
  let names={};async function loadNames(){const {data}=await sb.from('profiles').select('id,display_name');(data||[]).forEach(p=>names[p.id]=p.display_name||'');}
  function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
- const ENTRY_SPEC=[['business_date','Date','date',1],['sbi','SBI','number'],['mp_online','MP Online','number'],['fino','Fino','number'],['cash','Cash','number'],['profit_taken','Profit taken','number'],['sbi_tx','SBI transaction details','textarea'],['mp_tx','MP Online transaction details','textarea'],['fino_tx','Fino transaction details','textarea'],['remarks','Notes / expenses / remarks','textarea']];
+ // ---- "Copy for AI": one day's balances + pasted histories + shop rules, ready to paste into an AI chat ----
+ const SHOP=Object.assign({float:10000,rate_tx:30,rate_other:150},cfg.SHOP||{});
+ async function aiText(r){const bd=r.business_date,[pv,gv]=await Promise.all([sb.from('daily_entries').select('business_date,total_balance,sbi,mp_online,fino,cash').lt('business_date',bd).order('business_date',{ascending:false}).limit(1),sb.from('given_records').select('amount,created_at,returned_at,person_name')]);if(pv.error)throw pv.error;if(gv.error)throw gv.error;
+  const p=pv.data[0],g=gv.data,out=r2(g.filter(x=>ld(x.created_at)===bd).reduce((s,x)=>s+Number(x.amount),0)),back=r2(g.filter(x=>x.returned_at&&ld(x.returned_at)===bd).reduce((s,x)=>s+Number(x.amount),0)),tot=Number(r.total_balance),tk=Number(r.profit_taken||0),bp=p?r2(tot+tk-Number(p.total_balance)+out-back):null,fl=Number(SHOP.float);
+  return ['You are helping the owner of a small photocopy and online-services shop in India check one day\'s earnings. Please read everything below and answer the questions at the end.','',
+  'HOW THE SHOP WORKS',
+  `- The shop keeps a float of about ${money(fl)} spread across SBI, MP Online, Fino and Cash. Money above the float is profit; the owner takes it out every few days, bringing the shop back to the float.`,
+  `- Each customer transaction on SBI, MP Online or Fino earns the shop about ${money(SHOP.rate_tx)}. Other work (forms, applications, certificates, etc.) earns about ${money(SHOP.rate_other)}.`,
+  '- Transfers between the shop\'s own accounts (SBI, MP Online wallet, Fino, cash top-ups/withdrawals by the shop) are internal and earn nothing. Ignore them.',
+  '- Cash work such as photocopy and lamination does not appear in these histories; it only shows up as extra cash.','',
+  `DAY: ${bd}`,
+  `Closing balances today: SBI ${money(r.sbi)}, MP Online ${money(r.mp_online)}, Fino ${money(r.fino)}, Cash ${money(r.cash)}. Total ${money(tot)} (${tot>=fl?money(tot-fl)+' above':money(fl-tot)+' below'} the float).`,
+  p?`Previous entry (${p.business_date}): SBI ${money(p.sbi)}, MP Online ${money(p.mp_online)}, Fino ${money(p.fino)}, Cash ${money(p.cash)}. Total ${money(p.total_balance)}.`:'Previous entry: none (this is the first entry).',
+  `Profit taken out by the owner today: ${money(tk)}`,
+  `Money lent/given to people today: ${money(out)} (still shop money). Money returned today: ${money(back)}.`,
+  bp===null?'Profit from balances: cannot be calculated (no previous entry).':`Profit from balances = today total − previous total + profit taken + money given − money returned = ${money(bp)}`,
+  `Worker remarks: ${r.remarks||'(none)'}`,'',
+  '=== SBI TRANSACTION HISTORY (pasted by worker) ===',r.sbi_tx||'(nothing pasted)','',
+  '=== MP ONLINE TRANSACTION HISTORY (pasted by worker) ===',r.mp_tx||'(nothing pasted)','',
+  '=== FINO TRANSACTION HISTORY (pasted by worker) ===',r.fino_tx||'(nothing pasted)','',
+  'PLEASE GIVE ME',
+  '1. For each account: number of customer transactions, number of internal transfers you ignored, and number of "other work" items. Use only transactions dated '+bd+'.',
+  `2. Expected profit from these transactions (customer transactions × ${money(SHOP.rate_tx)} + other work × ${money(SHOP.rate_other)}).`,
+  '3. Compare with the profit from balances. The difference is roughly cash work (photocopy, lamination). Say whether that amount looks reasonable for a small photocopy shop for one day, or suspicious.',
+  '4. Anything unusual: duplicates, unusually large amounts, failed or reversed transactions, or entries you were unsure how to classify.',
+  '5. End with one line: "Approx profit today: ₹X (transactions ₹Y + cash work about ₹Z)".'].join('\n');}
+ const ENTRY_SPEC=[['business_date','Date','date',1],['sbi','SBI','number'],['mp_online','MP Online','number'],['fino','Fino','number'],['cash','Cash','number'],['profit_taken','Profit taken','number'],['sbi_tx','SBI transaction history (paste)','textarea'],['mp_tx','MP Online transaction history (paste)','textarea'],['fino_tx','Fino transaction history (paste)','textarea'],['remarks','Notes / expenses / remarks','textarea']];
  const GIVEN_SPEC=[['person_name','Given to (person)','text',1],['amount','Amount (₹)','number',1],['note','Note (optional)','text']];
  // Inline edit form for owners. spec rows: [column, label, input type, required]
  function editForm(obj,table,spec){const ed=document.createElement('div');ed.className='hidden';ed.style.marginTop='12px';const v=x=>esc(x==null?'':String(x));
