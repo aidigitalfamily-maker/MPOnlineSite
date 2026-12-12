@@ -80,6 +80,13 @@
     'Backup & reset': 'बैकअप और रीसेट', 'Download full backup': 'पूरा बैकअप डाउनलोड करें', 'Delete old data': 'पुराना डेटा हटाएँ',
     'No entries in this view.': 'इस सूची में कोई एंट्री नहीं।', 'No records in this view.': 'इस सूची में कोई रिकॉर्ड नहीं।',
     'No entries yet.': 'अभी कोई एंट्री नहीं।', 'No expenses yet.': 'अभी कोई खर्च नहीं।', 'Loading…': 'लोड हो रहा है…',
+    'Profit taken out': 'निकाला गया मुनाफ़ा', 'Profit you took home after this closing.': 'बंद करने के बाद आपने जो मुनाफ़ा घर ले गए।',
+    'Save profit taken': 'मुनाफ़ा सेव करें', 'Money added / removed': 'डाले / निकाले गए पैसे',
+    'Your own money put into the shop, or moved out (e.g. to another bank). Not profit.': 'दुकान में डाले गए अपने पैसे, या बाहर भेजे गए (जैसे दूसरे बैंक में)। यह मुनाफ़ा नहीं है।',
+    'Type': 'प्रकार', 'Added to shop (+)': 'दुकान में डाले (+)', 'Removed from shop (−)': 'दुकान से निकाले (−)',
+    'Save money added / removed': 'डाले / निकाले पैसे सेव करें', 'Enter 0 or more.': '0 या ज़्यादा भरें।',
+    'Profit taken / money added': 'मुनाफ़ा / डाले गए पैसे', 'After this closing': 'इस दिन बंद करने के बाद', 'All days': 'सभी दिन',
+    'Closing': 'बंद होने पर बैलेंस', '💰 Profit taken': '💰 निकाला गया मुनाफ़ा', '🏦 Money added / removed': '🏦 डाले / निकाले गए पैसे',
     '⟳ Refresh': '⟳ रीफ़्रेश', 'Date given': 'किस तारीख को दिया', 'Given on (date)': 'दिया गया (तारीख)', 'Returned on (date, if returned)': 'वापस मिला (तारीख, अगर मिला)'
   };
   window.LANG = lang;
