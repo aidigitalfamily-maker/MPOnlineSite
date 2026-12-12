@@ -79,7 +79,7 @@
     'Last 7 days': 'पिछले 7 दिन', 'By month': 'महीने के अनुसार',
     'Backup & reset': 'बैकअप और रीसेट', 'Download full backup': 'पूरा बैकअप डाउनलोड करें', 'Delete old data': 'पुराना डेटा हटाएँ',
     'No entries in this view.': 'इस सूची में कोई एंट्री नहीं।', 'No records in this view.': 'इस सूची में कोई रिकॉर्ड नहीं।',
-    'No entries yet.': 'अभी कोई एंट्री नहीं।', 'No expenses yet.': 'अभी कोई खर्च नहीं।', 'Loading…': 'लोड हो रहा है…',
+    'No entries yet.': 'अभी कोई एंट्री नहीं।', 'No expenses yet.': 'अभी कोई खर्च नहीं।', 'Loading…': 'लोड हो रहा है…', 'Money in / out today': 'आज पैसे आए / गए', 'From work': 'काम से', "already in today's balances, not work": 'आज के बैलेंस में शामिल, काम की कमाई नहीं',
     'Where the money is': 'पैसा कहाँ है', "Owner's money": 'मालिक का पैसा', 'Profit': 'मुनाफ़ा', 'Lent out (not in total)': 'उधार दिए (कुल में नहीं)', 'Borrowed (in total)': 'उधार लिए (कुल में शामिल)',
     'This month': 'इस महीने', 'Profit earned': 'कमाया मुनाफ़ा', 'estimate, after expenses': 'अनुमान, खर्च के बाद', 'Day profit': 'दिन का मुनाफ़ा',
     '⬇️ Owner put money in': '⬇️ मालिक ने पैसे डाले', '⬆️ Owner took money back': '⬆️ मालिक ने पैसे वापस लिए', '⬆️ Lent to someone': '⬆️ किसी को उधार दिए', '⬇️ Borrowed from someone': '⬇️ किसी से उधार लिए',
