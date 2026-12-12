@@ -13,7 +13,7 @@
  let peekId=null;const wid=()=>peekId||user.id;
  $('peekBtn').onclick=async()=>{const {data}=await sb.from('profiles').select('id,display_name,role').eq('role','worker');const w=(data||[])[0];if(!w){alert('No worker account found.');return;}peekId=w.id;document.body.classList.add('peek');$('peekName').textContent=w.display_name||'worker';show('peekBar');show('peekBtn',false);show('ownerView',false);show('workerView');$('roleText').textContent='Worker dashboard';showWTab('today');loadMine();loadGivenMine();loadToday();window.scrollTo(0,0);};
  $('peekExit').onclick=()=>{peekId=null;document.body.classList.remove('peek');show('peekBar',false);show('peekBtn');show('workerView',false);show('ownerView');$('roleText').textContent='Owner dashboard';loadAll();window.scrollTo(0,0);};
- function loadAll(){if(!profile)return;if(profile.role==='owner'&&!peekId){loadOwner();loadGivenOwner();loadDashboard();loadExpenses();loadBackup();}else{loadMine();loadGivenMine();loadToday();}}
+ function loadAll(){if(!profile)return;if(profile.role==='owner'&&!peekId){loadOwner();loadGivenOwner();loadDashboard();loadFloat();loadExpenses();loadBackup();}else{loadMine();loadGivenMine();loadToday();}}
  $('refreshBtn').onclick=async()=>{const b=$('refreshBtn');b.disabled=true;names={};await loadAll();setTimeout(()=>b.disabled=false,800);};
  const fields=['sbi','mp_online','fino','cash','sbi_tx','mp_tx','fino_tx','remarks'];
  function total(){const n=['sbi','mp_online','fino','cash'].reduce((s,k)=>s+(Number($(k).value)||0),0);$('total').textContent=money(n);
@@ -213,6 +213,19 @@
  document.querySelectorAll('[data-wtab]').forEach(b=>b.onclick=()=>{showWTab(b.dataset.wtab);window.scrollTo({top:0});});
  showWTab('today');
  // ---- Owner "Review" box: one entry with everything needed to check it ----
+ // ---- ₹10k float tab: is the shop's working money intact, and where is it sitting ----
+ async function loadFloat(){const box=$('float'),[e,g]=await Promise.all([sb.from('daily_entries').select('*'),sb.from('given_records').select('*')]);if(e.error||g.error){box.textContent=(e.error||g.error).message;return;}
+  const days=daily(e.data,g.data);if(!days.length){box.innerHTML='<p class="muted">No entries yet.</p>';return;}
+  const by={};e.data.forEach(x=>{const c=by[x.business_date];if(!c||x.created_at>c.created_at)by[x.business_date]=x;});
+  const fl=Number(SHOP.float),last=days[days.length-1],prev=days[days.length-2],L=by[last.date],P=prev?by[prev.date]:null;
+  // Working money actually available = total − owner's money ± open loans, capped view against the float.
+  const work=r2(fl+Math.min(0,last.profit_in_shop)),short=r2(fl-work),tot=Number(last.remaining_balance);
+  const sg=n=>n?`<span class="${n<0?'down':'up'}">${n>0?'+':'−'}${m0(Math.abs(n))}</span>`:'<span class="muted">–</span>';
+  box.innerHTML=`<div class="fstat ${short>0?'bad':'good'}"><div>${fmtDay(last.date)}</div><div class="totals">${short>0?`⚠ ${T('Short by')} ${m0(short)}`:`✓ ${T('Intact')}`}</div><div>${short>0?T('The shop has less than its working money. Profit taken or expenses went beyond earnings, or something is not logged.'):`${T('Working money')} ${m0(fl)} ${T('is all there.')} ${T('On top of it')}: ${T("owner's money")} ${m0(last.owner_money_in_shop)} · ${T('profit')} ${m0(last.profit_in_shop)}`}</div></div>
+  <div class="section">${T('Where the money is sitting')} · ${m0(tot)}</div>
+  <table class="dtable"><thead><tr><th>${T('Account')}</th><th>${T('Today')}</th><th>${T('Change')}</th><th>${T('Share')}</th></tr></thead><tbody>${ACC.map(([k,l])=>{const v=Number(L[k]||0),pct=tot?Math.round(v/tot*100):0;return `<tr><td>${l}</td><td>${m0(v)}</td><td>${P?sg(r2(v-Number(P[k]||0))):'–'}</td><td>${pct}%<div class="share"><i style="width:${Math.max(0,Math.min(100,pct))}%"></i></div></td></tr>`;}).join('')}</tbody></table>
+  <p class="muted" style="margin:8px 0 0">${T('Change is since the previous entry')}${P?' ('+fmtDay(P.business_date)+')':''}. ${T('Moves between accounts (e.g. SBI → MP Online wallet, ATM cash) change where the money sits but not the total.')}</p>
+  <div class="section">${T('Day by day')}</div><div class="scrollbox"><table class="dtable"><thead><tr><th>${T('Date')}</th>${ACC.map(([,l])=>`<th>${l}</th>`).join('')}<th>${T('Total')}</th><th>${T('₹10k')}</th></tr></thead><tbody>${days.slice().reverse().map(d=>{const x=by[d.date],sh=r2(-Math.min(0,d.profit_in_shop));return `<tr><td>${new Date(d.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}<div class="muted" style="font-size:11px;font-weight:400">${T(new Date(d.date+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long'}))}</div></td>${ACC.map(([k])=>`<td>${m0(x[k]||0)}</td>`).join('')}<td><b>${m0(d.remaining_balance)}</b></td><td class="${sh?'down':'up'}">${sh?'−'+m0(sh):'✓'}</td></tr>`;}).join('')}</tbody></table></div>`;}
  // ---- Calendar + in-app alerts (owner) ----
  let calMonth=todayStr().slice(0,7);
  const offDay=ds=>(SHOP.off_days||[0]).includes(new Date(ds+'T00:00:00').getDay());
