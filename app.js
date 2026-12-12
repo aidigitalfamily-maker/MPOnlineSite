@@ -59,7 +59,7 @@
  if(owner)moreRow(el,ownerTools(el,`<b>Submitted by:</b> ${esc(names[r.created_by]||'-')}<br><b>Business date:</b> ${esc(r.business_date)}<br><b>SBI:</b> ${money(r.sbi)} · <b>MP Online:</b> ${money(r.mp_online)} · <b>Fino:</b> ${money(r.fino)} · <b>Cash:</b> ${money(r.cash)}<br><b>Profit taken:</b> ${money(r.profit_taken)}<br><b>Owner added (+) / removed (−), not profit:</b> ${money(r.owner_adjustment)}<br><b>SBI details:</b> ${esc(r.sbi_tx)||'-'}<br><b>MP Online details:</b> ${esc(r.mp_tx)||'-'}<br><b>Fino details:</b> ${esc(r.fino_tx)||'-'}<br><b>Remarks:</b> ${esc(r.remarks)||'-'}<br><b>Last updated:</b> ${new Date(r.updated_at).toLocaleString('en-IN')}${r.approved_at?'<br><b>Approved:</b> '+new Date(r.approved_at).toLocaleString('en-IN'):''}`,{...r,submitted_by:names[r.created_by]||null},'entry-'+r.business_date+'.json','daily_entries',ENTRY_SPEC));
  return el;}
  function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
- async function loadMine(){const {data,error}=await sb.from('daily_entries').select('*').eq('created_by',wid()).order('created_at',{ascending:false});$('myEntries').innerHTML='';if(error){$('myEntries').textContent=error.message;return;}badge('bCorr',data.filter(r=>r.status==='correction_required').length);if(!data.length){$('myEntries').textContent='No submissions yet.';return;}data.forEach(r=>$('myEntries').appendChild(card(r)));}
+ async function loadMine(){loadWCal();const {data,error}=await sb.from('daily_entries').select('*').eq('created_by',wid()).order('created_at',{ascending:false});$('myEntries').innerHTML='';if(error){$('myEntries').textContent=error.message;return;}badge('bCorr',data.filter(r=>r.status==='correction_required').length);if(!data.length){$('myEntries').textContent='No submissions yet.';return;}data.forEach(r=>{const c=card(r);c.id='e_'+r.id;$('myEntries').appendChild(c);});}
  async function loadOwner(){await loadNames();loadReview();loadCal();let q=sb.from('daily_entries').select('*').order('created_at',{ascending:false});if(filter!=='all')q=q.eq('status',filter);const {data,error}=await q;$('ownerEntries').innerHTML='';if(error){$('ownerEntries').textContent=error.message;return;}if(!data.length){$('ownerEntries').textContent='No entries in this view.';return;}data.forEach(r=>$('ownerEntries').appendChild(card(r,true)));}
  async function review(r,status,note){const {error}=await sb.from('daily_entries').update({status,correction_note:note,approved_by:status==='approved'?user.id:null,approved_at:status==='approved'?new Date().toISOString():null}).eq('id',r.id);if(error)alert(error.message);else{loadOwner();loadDashboard();}}
  function edit(r){editing=r;fields.forEach(k=>$(k).value=r[k]??'');total();$('entry_date').value=r.business_date;$('entry_date').max=todayStr();loadStart();pasteSync();$('formTitle').textContent='Correct and resubmit entry';$('correctionNote').textContent=T('Owner feedback:')+' '+(r.correction_note||'Please review your entry.');$('correctionNote').classList.remove('hidden');showWTab('today');$('todayDone').classList.add('hidden');$('entryPanel').classList.remove('hidden');$('entryPanel').scrollIntoView({behavior:'smooth'});}
@@ -230,21 +230,25 @@
  let calMonth=todayStr().slice(0,7);
  const offDay=ds=>(SHOP.off_days||[0]).includes(new Date(ds+'T00:00:00').getDay());
  const dshift=(ds,n)=>{const d=new Date(ds+'T00:00:00');d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA');};
- async function loadCal(){const {data,error}=await sb.from('daily_entries').select('id,business_date,status,total_balance,created_at').order('business_date');if(error){$('cal').textContent=error.message;return;}
+ // Month calendar of logged days; used by the owner (all entries) and the worker (own entries).
+ function renderCal(box,titleEl,nextBtn,month,data,onPick){
   const by={};data.forEach(e=>{const c=by[e.business_date];if(!c||e.created_at>c.created_at)by[e.business_date]=e;});
-  const today=todayStr(),first=data.reduce((mn,e)=>e.business_date<mn?e.business_date:mn,today),[y,m]=calMonth.split('-').map(Number),days=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7;
-  $('calTitle').textContent=new Date(y,m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'});$('calNext').disabled=calMonth>=today.slice(0,7);
+  const today=todayStr(),first=data.reduce((mn,e)=>e.business_date<mn?e.business_date:mn,today),[y,m]=month.split('-').map(Number),days=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7;
+  titleEl.textContent=new Date(y,m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'});nextBtn.disabled=month>=today.slice(0,7);
   let logged=0,missed=0,work=0,cells='';
   for(let i=0;i<lead;i++)cells+='<div class="cday empty"></div>';
-  for(let d=1;d<=days;d++){const ds=`${calMonth}-${String(d).padStart(2,'0')}`,e=by[ds],off=offDay(ds),fut=ds>today,isT=ds===today;let cls,sub='';
+  for(let d=1;d<=days;d++){const ds=`${month}-${String(d).padStart(2,'0')}`,e=by[ds],off=offDay(ds),fut=ds>today,isT=ds===today;let cls,sub='';
    if(e){cls=e.status==='approved'?'ok':e.status==='correction_required'?'corr':'pend';sub=new Date(e.created_at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(/\s?(am|pm)/i,m=>m.trim().toLowerCase());}
    else if(fut||ds<first)cls='empty';else if(off){cls='off';sub=T('off');}else if(isT){cls='wait';sub=T('due');}else{cls='miss';sub=T('missed');}
    if(!off&&!fut&&ds>=first){work++;if(e)logged++;else if(!isT)missed++;}
    cells+=`<div class="cday ${cls}${isT?' today':''}"${e?` data-id="${e.id}"`:''}><b>${d}</b><small>${sub}</small></div>`;}
-  $('cal').innerHTML=`<div class="calgrid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="dow">${T(x)}</div>`).join('')}${cells}</div>
+  box.innerHTML=`<div class="calgrid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="dow">${T(x)}</div>`).join('')}${cells}</div>
   <div class="calleg"><span><i style="background:#bfe5cc"></i>${T('approved')}</span><span><i style="background:#ffe08a"></i>${T('submitted')}</span><span><i style="background:#ffc49e"></i>${T('correction required')}</span><span><i style="background:#f5b8b2"></i>${T('missed')}</span><span><i style="background:#dfe3ea"></i>${T('off')}</span></div>
   <p class="muted" style="margin:8px 0 0"><b>${logged}</b> ${T('of')} ${work} ${T('working days logged')}${missed?` · <b style="color:#b42318">${missed} ${T('missed')}</b>`:''}</p>`;
-  $('cal').querySelectorAll('[data-id]').forEach(c=>c.onclick=()=>{reviewId=c.dataset.id;loadReview();$('review').scrollIntoView({behavior:'smooth'});});
+  box.querySelectorAll('[data-id]').forEach(c=>c.onclick=()=>onPick(c.dataset.id));
+  return {by,first,today};}
+ async function loadCal(){const {data,error}=await sb.from('daily_entries').select('id,business_date,status,total_balance,created_at').order('business_date');if(error){$('cal').textContent=error.message;return;}
+  const {by,first,today}=renderCal($('cal'),$('calTitle'),$('calNext'),calMonth,data,id=>{reviewId=id;loadReview();$('review').scrollIntoView({behavior:'smooth'});});
   // Alerts
   const al=[],now=new Date(),hm=now.toTimeString().slice(0,5),te=by[today];
   if(te)al.push(['good',`✓ ${T("Today's entry is submitted")} · ${m0(te.total_balance)} · ${new Date(te.created_at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}`,te.status==='submitted'?te.id:null]);
@@ -253,6 +257,11 @@
   if(miss.length)al.push(['bad',`⚠ ${T('Missed days')}: ${miss.slice(0,6).map(x=>new Date(x+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})).join(', ')}${miss.length>6?' …':''}`,null]);
   $('alerts').innerHTML=al.map(([c,txt,id])=>`<div class="alert ${c}"><span>${txt}</span>${id?`<button class="btn" data-rv="${id}">${T('Review')}</button>`:''}</div>`).join('');
   $('alerts').querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{reviewId=b.dataset.rv;showOTab('entries');loadReview();$('review').scrollIntoView({behavior:'smooth'});});}
+ let wcalMonth=todayStr().slice(0,7);
+ async function loadWCal(){const {data,error}=await sb.from('daily_entries').select('id,business_date,status,total_balance,created_at').eq('created_by',wid()).order('business_date');if(error){$('wcal').textContent=error.message;return;}
+  renderCal($('wcal'),$('wcalTitle'),$('wcalNext'),wcalMonth,data,id=>{const c=$('e_'+id);if(c)c.scrollIntoView({behavior:'smooth',block:'center'});});}
+ const monAdd=(mo,n)=>{const [y,m]=mo.split('-').map(Number);return new Date(y,m-1+n,1).toLocaleDateString('en-CA').slice(0,7);};
+ $('wcalPrev').onclick=()=>{wcalMonth=monAdd(wcalMonth,-1);loadWCal();};$('wcalNext').onclick=()=>{wcalMonth=monAdd(wcalMonth,1);loadWCal();};
  $('calPrev').onclick=()=>{const [y,m]=calMonth.split('-').map(Number);calMonth=new Date(y,m-2,1).toLocaleDateString('en-CA').slice(0,7);loadCal();};
  $('calNext').onclick=()=>{const [y,m]=calMonth.split('-').map(Number);calMonth=new Date(y,m,1).toLocaleDateString('en-CA').slice(0,7);loadCal();};
  // Re-check every 5 minutes while the owner has the app open.

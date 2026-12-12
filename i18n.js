@@ -79,7 +79,7 @@
     'Last 7 days': 'पिछले 7 दिन', 'By month': 'महीने के अनुसार',
     'Backup & reset': 'बैकअप और रीसेट', 'Download full backup': 'पूरा बैकअप डाउनलोड करें', 'Delete old data': 'पुराना डेटा हटाएँ',
     'No entries in this view.': 'इस सूची में कोई एंट्री नहीं।', 'No records in this view.': 'इस सूची में कोई रिकॉर्ड नहीं।',
-    'No entries yet.': 'अभी कोई एंट्री नहीं।', 'No expenses yet.': 'अभी कोई खर्च नहीं।', 'Loading…': 'लोड हो रहा है…', '₹10k float': '₹10k फ़्लोट', '₹10,000 working money': '₹10,000 काम का पैसा', 'Short by': 'कम है', 'Intact': 'पूरा है',
+    'No entries yet.': 'अभी कोई एंट्री नहीं।', 'No expenses yet.': 'अभी कोई खर्च नहीं।', 'Loading…': 'लोड हो रहा है…', 'My calendar': 'मेरा कैलेंडर', '₹10k float': '₹10k फ़्लोट', '₹10,000 working money': '₹10,000 काम का पैसा', 'Short by': 'कम है', 'Intact': 'पूरा है',
     'The shop has less than its working money. Profit taken or expenses went beyond earnings, or something is not logged.': 'दुकान में काम के पैसे से कम है। निकाला गया मुनाफ़ा या खर्च कमाई से ज़्यादा है, या कुछ लिखा नहीं गया।',
     'Working money': 'काम का पैसा', 'is all there.': 'पूरा है।', 'On top of it': 'इसके ऊपर', "owner's money": 'मालिक का पैसा', 'profit': 'मुनाफ़ा',
     'Where the money is sitting': 'पैसा कहाँ रखा है', 'Account': 'खाता', 'Change': 'बदलाव', 'Share': 'हिस्सा', 'Change is since the previous entry': 'बदलाव पिछली एंट्री से है',
