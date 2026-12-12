@@ -11,6 +11,8 @@ window.APP_CONFIG = {
     monthly_target: 0,
     // Costs that must be logged every month (Expenses tab). A red alert stays until they are added.
     required_costs: ['Rent', 'Salary', 'Electricity'],
+    // One-tap buttons on the worker's entry for things customers asked for that the shop doesn't do.
+    missed_options: ['Colour print', 'PAN card', 'Passport photo', 'Aadhaar update'],
     // Shop profile used in the monthly / yearly Business review prompt. Edit freely.
     profile: {
       location: 'Small shop near the tehsil office, the court and the market.',
