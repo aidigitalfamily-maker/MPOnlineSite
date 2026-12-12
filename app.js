@@ -1,7 +1,7 @@
 (() => {
  const cfg=window.APP_CONFIG||{}; const configured=cfg.SUPABASE_URL?.startsWith('https://')&&cfg.SUPABASE_ANON_KEY&&!cfg.SUPABASE_ANON_KEY.includes('PASTE_');
  const $=id=>document.getElementById(id); const show=(id,on=true)=>$(id).classList.toggle('hidden',!on); let sb,user,profile,editing=null,filter='all';
- const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});
+ const money=n=>{const v=Number(n||0);return (v<0?'−':'')+'₹'+Math.abs(v).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});};
  const T=window.T||(s=>s);
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
  if(!configured||!window.supabase){show('setup');} else {show('setup',false);sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);init();}
@@ -13,7 +13,7 @@
  let peekId=null;const wid=()=>peekId||user.id;
  $('peekBtn').onclick=async()=>{const {data}=await sb.from('profiles').select('id,display_name,role').eq('role','worker');const w=(data||[])[0];if(!w){alert('No worker account found.');return;}peekId=w.id;document.body.classList.add('peek');$('peekName').textContent=w.display_name||'worker';show('peekBar');show('peekBtn',false);show('ownerView',false);show('workerView');$('roleText').textContent='Worker dashboard';showWTab('today');loadMine();loadGivenMine();loadToday();window.scrollTo(0,0);};
  $('peekExit').onclick=()=>{peekId=null;document.body.classList.remove('peek');show('peekBar',false);show('peekBtn');show('workerView',false);show('ownerView');$('roleText').textContent='Owner dashboard';loadAll();window.scrollTo(0,0);};
- function loadAll(){if(!profile)return;if(profile.role==='owner'&&!peekId){loadOwner();loadGivenOwner();loadDashboard();loadFloat();loadGrowth();loadOther();loadHome();loadPlan();loadExpenses();loadBackup();}else{loadMine();loadGivenMine();loadToday();}}
+ function loadAll(){if(!profile)return;return loadOffDays().then(()=>{if(profile.role==='owner'&&!peekId){loadOwner();loadGivenOwner();loadDashboard();loadFloat();loadGrowth();loadOther();loadHome();loadPlan();loadExpenses();loadBackup();}else{loadMine();loadGivenMine();loadToday();}});}
  $('refreshBtn').onclick=async()=>{const b=$('refreshBtn');b.disabled=true;names={};await loadAll();setTimeout(()=>b.disabled=false,800);};
  const fields=['sbi','mp_online','fino','cash','sbi_tx','mp_tx','fino_tx','remarks'];
  function total(){const n=['sbi','mp_online','fino','cash'].reduce((s,k)=>s+(Number($(k).value)||0),0);$('total').textContent=money(n);
@@ -364,12 +364,14 @@
  // ---- 🏠 Today: everything that needs the owner, one line each, plus 3 numbers ----
  let ALERTS=null,HOME_CTX=null;
  function renderTodayList(){const box=$('todayList');if(!box||!HOME_CTX)return;const C=HOME_CTX,items=[],dd=d=>new Date(d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
-  C.pend.forEach(r=>items.push({ic:'📝',tx:`${T('Approve')} ${dd(r.business_date)}`,sub:`${m0(r.total_balance)}${r.ai_result?' · 🤖 ✓':' · '+T('no AI check yet')}`,b:[[T('Open'),()=>{reviewId=r.id;showOTab('entries');loadReview();}],['✓',async()=>{await review(r,'approved','');loadHome();},'primary']]}));
-  C.ret.forEach(g=>items.push({ic:'💸',tx:`${esc(g.person_name)} ${g.direction==='taken'?T('paid back'):T('returned')} ${m0(g.amount)}`,sub:T('confirm you got it'),b:[[T('No'),async()=>{await gUpdate(g,{status:'given'},()=>{});loadHome();}],['✓',async()=>{await gUpdate(g,{status:'settled'},()=>{});loadHome();},'primary']]}));
-  (ALERTS||[]).filter(a=>a[0]==='bad').forEach(([,txt,id])=>items.push({ic:id==='exp'?'🧾':'📅',tx:txt.replace(/^[⚠🗓]\s*/u,''),bad:1,b:[[id==='exp'?T('Add'):T('Calendar'),()=>showOTab(id==='exp'?'money':'entries'),'primary']]}));
-  if(C.draftMine)items.push({ic:'🤝',tx:T('New plan draft waiting for your agreement'),b:[[T('Open'),()=>showOTab('gplan'),'primary']]});
-  C.tasks.forEach(t=>items.push({ic:'✅',tx:`${esc(t.t)} <span class="muted">· ${esc(t.idea.title)}</span>`,sub:`${t.who?esc(whoName(t.who)):T('anyone')}${t.due?' · '+dd(t.due):''}`,bad:t.due&&t.due<todayStr(),b:[['✓',async()=>{const x=(t.idea.tasks||[]).find(y=>y.id===t.id);x.done=true;x.doneAt=new Date().toISOString();x.doneBy=user.id;await saveGrowth();loadHome();},'primary']]}));
-  if(C.noAi>0&&!C.pend.length)items.push({ic:'🤖',tx:`${C.noAi} ${T('recent days without AI check')}`,b:[[T('Open'),()=>showOTab('entries')]]});
+  const tag=(e,n)=>`<span class="btag">${e} ${T(n)}</span>`;
+  C.pend.forEach(r=>items.push({ic:'📝',tx:`${tag('🖨','Photocopy')}${T('Approve')} ${dd(r.business_date)}`,sub:`${m0(r.total_balance)}${r.ai_result?' · 🤖 ✓':' · '+T('no AI check yet')}`,b:[[T('Open'),()=>{reviewId=r.id;showOTab('entries');loadReview();}],['✓',async()=>{await review(r,'approved','');loadHome();},'primary']]}));
+  C.ret.forEach(g=>items.push({ic:'💸',tx:`${tag('🖨','Photocopy')}${esc(g.person_name)} ${g.direction==='taken'?T('paid back'):T('returned')} ${m0(g.amount)}`,sub:T('confirm you got it'),b:[[T('No'),async()=>{await gUpdate(g,{status:'given'},()=>{});loadHome();}],['✓',async()=>{await gUpdate(g,{status:'settled'},()=>{});loadHome();},'primary']]}));
+  (ALERTS||[]).filter(a=>a[0]==='bad').forEach(([,txt,id])=>items.push({ic:id==='exp'?'🧾':'📅',tx:tag('🖨','Photocopy')+txt.replace(/^[⚠🗓]\s*/u,''),bad:1,b:[[id==='exp'?T('Add'):T('Calendar'),()=>showOTab(id==='exp'?'money':'entries'),'primary']]}));
+  (C.bizMiss||[]).forEach(b=>items.push({ic:b.icon||'🏪',tx:`${tag(b.icon||'🏪',b.name)}${T('Enter last month profit')} (${T('usual')} ${m0(b.usual||0)})`,b:[[T('Open'),()=>showOTab('more'),'primary']]}));
+  if(C.draftMine)items.push({ic:'🤝',tx:tag('📅','3-year plan')+T('New plan draft waiting for your agreement'),b:[[T('Open'),()=>showOTab('gplan'),'primary']]});
+  C.tasks.forEach(t=>items.push({ic:'✅',tx:`${tag('🚀','Growth')}${esc(t.t)} <span class="muted">· ${esc(t.idea.title)}${t.idea.place?' @ '+esc(t.idea.place):''}</span>`,sub:`${t.who?esc(whoName(t.who)):T('anyone')}${t.due?' · '+dd(t.due):''}`,bad:t.due&&t.due<todayStr(),b:[['✓',async()=>{const x=(t.idea.tasks||[]).find(y=>y.id===t.id);x.done=true;x.doneAt=new Date().toISOString();x.doneBy=user.id;await saveGrowth();loadHome();},'primary']]}));
+  if(C.noAi>0&&!C.pend.length)items.push({ic:'🤖',tx:`${tag('🖨','Photocopy')}${C.noAi} ${T('recent days without AI check')}`,b:[[T('Open'),()=>showOTab('entries')]]});
   badge('bToday',items.length);window.__todo=items.flatMap(x=>x.b.map(y=>y[1]));let n=0;
   box.innerHTML=items.length?items.map(x=>`<div class="todo${x.bad?' bad':''}"><span class="ic">${x.ic}</span><span class="tx">${x.tx}${x.sub?`<small>${x.sub}</small>`:''}</span>${x.b.map(y=>`<button class="btn${y[2]==='primary'?'':' secondary'}" data-todo="${n++}">${y[0]}</button>`).join('')}</div>`).join(''):`<div class="alldone">${T('All done ✓')}</div>`;
   box.querySelectorAll('[data-todo]').forEach(b=>b.onclick=async()=>{b.disabled=true;await window.__todo[Number(b.dataset.todo)]();window.scrollTo({top:0});});}
@@ -378,7 +380,7 @@
   const dueT=G?taskList().filter(t=>!t.done&&t.due&&t.due<=dshift(todayStr(),7)).sort((a,b)=>a.due<b.due?-1:1):[];
   const [pe,gr]=await Promise.all([sb.from('daily_entries').select('id,business_date,total_balance,status,ai_result,created_at').gte('business_date',dshift(todayStr(),-45)).order('business_date',{ascending:false}),sb.from('given_records').select('*').eq('status','returned')]);
   const pend=(pe.data||[]).filter(r=>r.status==='submitted'),D=G&&G.plan&&G.plan.draft,L=G&&G.plan&&(G.plan.locked||[]).slice(-1)[0];
-  HOME_CTX={pend,ret:(gr.data||[]).filter(g=>g.status==='returned'&&g.party!=='owner'),tasks:dueT,draftMine:!!(D&&!(D.agree||{})[user.id]&&!(L&&JSON.stringify(L.snap)===JSON.stringify(D.snap)&&L.text===D.text)),noAi:(pe.data||[]).filter(r=>r.business_date>=dshift(todayStr(),-7)&&!r.ai_result).length};
+  HOME_CTX={pend,ret:(gr.data||[]).filter(g=>g.status==='returned'&&g.party!=='owner'),tasks:dueT,draftMine:!!(D&&!(D.agree||{})[user.id]&&!(L&&JSON.stringify(L.snap)===JSON.stringify(D.snap)&&L.text===D.text)),noAi:(pe.data||[]).filter(r=>r.business_date>=dshift(todayStr(),-7)&&!r.ai_result).length,bizMiss:Number(todayStr().slice(8))<=10?BIZ.list.filter(b=>!(BIZ.months[b.id]||{})[pm]):[]};
   const monthNow=r2((shopM(cur)||0)+BIZ.list.reduce((x,b)=>x+bizMonth(b,cur).v,0)),ready=st.last?st.last.profit_in_shop:null;
   box.innerHTML=`<div class="section" style="margin-top:0">${T('Needs you')}</div><div id="todayList"></div>
   <div class="nums"><div><span>${T('This month')}</span><b>${m0(monthNow)}</b><span>${T('profit, all businesses')}</span></div><div><span>${T('Goal')}</span><b>${gc.pc}%</b><span>${T('of')} ${m0(gc.g.amount)}/${T('month')}</span></div><div><span>${T('Ready to take')}</span><b class="${ready<0?'down':''}">${ready===null?'–':m0(ready)}</b><span>${T('profit in shop')}</span></div></div>
@@ -580,10 +582,13 @@
    ${(P.locked||[]).length>1?`<details class="more"><summary>${T('Plan history')}</summary>${P.locked.slice().reverse().map(x=>`<p class="muted" style="margin:6px 0"><b>v${x.v}</b> · ${fmtDay(x.at.slice(0,10))}${x.reason?' · '+esc(x.reason):''}</p>`).join('')}</details>`:''}</div>`;}
  // ---- Calendar + in-app alerts (owner) ----
  let calMonth=todayStr().slice(0,7);
- const offDay=ds=>(SHOP.off_days||[0]).includes(new Date(ds+'T00:00:00').getDay());
+ let OFFD={};const offDay=ds=>(SHOP.off_days||[0]).includes(new Date(ds+'T00:00:00').getDay())||!!OFFD[ds];
+ async function loadOffDays(){const {data,error}=await sb.from('app_data').select('value').eq('key','offdays');OFFD=!error&&data&&data[0]&&data[0].value.days?data[0].value.days:{};return OFFD;}
+ async function toggleOffDay(ds){const on=!!OFFD[ds];if(on){if(!confirm(T('Remove off day')+'? '+fmtDay(ds)))return;delete OFFD[ds];}else{const r=prompt(T('Mark as off day')+': '+fmtDay(ds)+'\n'+T('Reason (optional)'),'Worker off');if(r===null)return;OFFD[ds]=r.trim()||'Off';}
+  const {error}=await sb.from('app_data').upsert({key:'offdays',value:{days:OFFD},updated_at:new Date().toISOString()},{onConflict:'key'});if(error){alert(error.message+(/app_data|policy/.test(error.message)?' - run schema_v12.sql':''));return;}loadCal();loadHome();}
  const dshift=(ds,n)=>{const d=new Date(ds+'T00:00:00');d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA');};
  // Month calendar of logged days; used by the owner (all entries) and the worker (own entries).
- function renderCal(box,titleEl,nextBtn,month,data,onPick){
+ function renderCal(box,titleEl,nextBtn,month,data,onPick,onOff){
   const by={};data.forEach(e=>{const c=by[e.business_date];if(!c||e.created_at>c.created_at)by[e.business_date]=e;});
   const today=todayStr(),first=data.reduce((mn,e)=>e.business_date<mn?e.business_date:mn,today),[y,m]=month.split('-').map(Number),days=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7;
   titleEl.textContent=new Date(y,m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'});nextBtn.disabled=month>=today.slice(0,7);
@@ -591,20 +596,20 @@
   for(let i=0;i<lead;i++)cells+='<div class="cday empty"></div>';
   for(let d=1;d<=days;d++){const ds=`${month}-${String(d).padStart(2,'0')}`,e=by[ds],off=offDay(ds),fut=ds>today,isT=ds===today;let cls,sub='';
    if(e){cls=e.status==='approved'?'ok':e.status==='correction_required'?'corr':'pend';sub=new Date(e.created_at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(/\s?(am|pm)/i,m=>m.trim().toLowerCase());}
-   else if(fut||ds<first)cls='empty';else if(off){cls='off';sub=T('off');}else if(isT){cls='wait';sub=T('due');}else{cls='miss';sub=T('missed');}
+   else if(fut||ds<first)cls='empty';else if(off){cls='off';sub=OFFD[ds]?esc(String(OFFD[ds]).slice(0,10)):T('off');}else if(isT){cls='wait';sub=T('due');}else{cls='miss';sub=T('missed');}
    if(!off&&!fut&&ds>=first){work++;if(e)logged++;else if(!isT)missed++;}
-   const noH=e&&'sbi_tx' in e&&![e.sbi_tx,e.mp_tx,e.fino_tx].some(v=>v&&v.trim());cells+=`<div class="cday ${cls}${isT?' today':''}${noH?' nohist':''}"${e?` data-id="${e.id}"`:''}${noH?` title="${T('No transaction history pasted')}"`:''}><b>${d}</b><small>${sub}</small></div>`;}
+   const noH=e&&'sbi_tx' in e&&![e.sbi_tx,e.mp_tx,e.fino_tx].some(v=>v&&v.trim());cells+=`<div class="cday ${cls}${isT?' today':''}${noH?' nohist':''}"${e?` data-id="${e.id}"`:(onOff&&!fut&&ds>=first&&(cls==='miss'||cls==='wait'||OFFD[ds])?` data-off="${ds}"`:'')}${noH?` title="${T('No transaction history pasted')}"`:''}><b>${d}</b><small>${sub}</small></div>`;}
   box.innerHTML=`<div class="calgrid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="dow">${T(x)}</div>`).join('')}${cells}</div>
   <div class="calleg"><span><i style="background:#bfe5cc"></i>${T('approved')}</span><span><i style="background:#ffe08a"></i>${T('submitted')}</span><span><i style="background:#ffc49e"></i>${T('correction required')}</span><span><i style="background:#f5b8b2"></i>${T('missed')}</span><span><i style="background:#dfe3ea"></i>${T('off')}</span><span><i style="background:#b42318;border-radius:50%"></i>${T('no history pasted')}</span></div>
-  <p class="muted" style="margin:8px 0 0"><b>${logged}</b> ${T('of')} ${work} ${T('working days logged')}${missed?` · <b style="color:#b42318">${missed} ${T('missed')}</b>`:''}</p>`;
-  box.querySelectorAll('[data-id]').forEach(c=>c.onclick=()=>onPick(c.dataset.id));
+  ${onOff?`<p class="muted" style="margin:6px 0 0;font-size:12px">${T('Tap a missed day to mark it as an off day (shop closed / worker on leave).')}</p>`:''}<p class="muted" style="margin:8px 0 0"><b>${logged}</b> ${T('of')} ${work} ${T('working days logged')}${missed?` · <b style="color:#b42318">${missed} ${T('missed')}</b>`:''}</p>`;
+  box.querySelectorAll('[data-id]').forEach(c=>c.onclick=()=>onPick(c.dataset.id));if(onOff)box.querySelectorAll('[data-off]').forEach(c=>{c.style.cursor='pointer';c.onclick=()=>onOff(c.dataset.off);});
   return {by,first,today};}
  // Month-end costs (rent, salary, electricity…) must be logged: alert for last month if missing, and a reminder in the last 3 days of this month.
  async function costAlerts(al,first){const req=SHOP.required_costs||[];if(!req.length)return;const today=todayStr(),cur=today.slice(0,7),pm=monAdd(cur,-1),{data}=await sb.from('expenses').select('expense_date,category').gte('expense_date',pm+'-01');const has=(m,c)=>(data||[]).some(x=>x.expense_date.startsWith(m)&&x.category===c),lbl=m=>new Date(m+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
   if(first<=pm+'-01'){const mp=req.filter(c=>!has(pm,c));if(mp.length)al.push(['bad',`⚠ ${T('Month-end costs not logged for')} ${lbl(pm)}: ${mp.map(T).join(', ')}`,'exp']);}
   const dleft=new Date(Number(cur.slice(0,4)),Number(cur.slice(5)),0).getDate()-Number(today.slice(8));if(dleft<3){const mc=req.filter(c=>!has(cur,c));if(mc.length)al.push(['bad',`🗓 ${T('Month end: log')} ${lbl(cur)} ${mc.map(T).join(', ')}`,'exp']);}}
- async function loadCal(){const {data,error}=await sb.from('daily_entries').select('id,business_date,status,total_balance,created_at,sbi_tx,mp_tx,fino_tx').order('business_date');if(error){$('cal').textContent=error.message;return;}
-  const {by,first,today}=renderCal($('cal'),$('calTitle'),$('calNext'),calMonth,data,id=>{reviewId=id;loadReview();$('review').scrollIntoView({behavior:'smooth'});});
+ async function loadCal(){await loadOffDays();const {data,error}=await sb.from('daily_entries').select('id,business_date,status,total_balance,created_at,sbi_tx,mp_tx,fino_tx').order('business_date');if(error){$('cal').textContent=error.message;return;}
+  const {by,first,today}=renderCal($('cal'),$('calTitle'),$('calNext'),calMonth,data,id=>{reviewId=id;loadReview();$('review').scrollIntoView({behavior:'smooth'});},toggleOffDay);
   // Alerts
   const al=[],now=new Date(),hm=now.toTimeString().slice(0,5),te=by[today];
   if(te)al.push(['good',`✓ ${T("Today's entry is submitted")} · ${m0(te.total_balance)} · ${new Date(te.created_at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}`,te.status==='submitted'?te.id:null]);
@@ -617,7 +622,7 @@
   $('alerts').querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{showOTab('expenses');window.scrollTo(0,0);});
   $('alerts').querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{reviewId=b.dataset.rv;showOTab('entries');loadReview();$('review').scrollIntoView({behavior:'smooth'});});}
  let wcalMonth=todayStr().slice(0,7);
- async function loadWCal(){const {data,error}=await sb.from('daily_entries').select('id,business_date,status,total_balance,created_at,sbi_tx,mp_tx,fino_tx').eq('created_by',wid()).order('business_date');if(error){$('wcal').textContent=error.message;return;}
+ async function loadWCal(){await loadOffDays();const {data,error}=await sb.from('daily_entries').select('id,business_date,status,total_balance,created_at,sbi_tx,mp_tx,fino_tx').eq('created_by',wid()).order('business_date');if(error){$('wcal').textContent=error.message;return;}
   renderCal($('wcal'),$('wcalTitle'),$('wcalNext'),wcalMonth,data,id=>{const c=$('e_'+id);if(c)c.scrollIntoView({behavior:'smooth',block:'center'});});}
  const monAdd=(mo,n)=>{const [y,m]=mo.split('-').map(Number);return new Date(y,m-1+n,1).toLocaleDateString('en-CA').slice(0,7);};
  $('wcalPrev').onclick=()=>{wcalMonth=monAdd(wcalMonth,-1);loadWCal();};$('wcalNext').onclick=()=>{wcalMonth=monAdd(wcalMonth,1);loadWCal();};

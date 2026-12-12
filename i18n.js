@@ -4,7 +4,7 @@
   let lang = 'en';
   try { lang = localStorage.getItem('lang') || 'en'; } catch (e) {}
   const D = {
-    'Daily Shop Ledger': 'दैनिक दुकान खाता',
+    'Family Business': 'पारिवारिक व्यापार',
     'Daily balances · review · approval': 'दैनिक बैलेंस · जाँच · मंज़ूरी',
     'Sign out': 'साइन आउट', 'Sign in': 'साइन इन', 'Email': 'ईमेल', 'Password': 'पासवर्ड',
     'Signing in…': 'साइन इन हो रहा है…', 'Signed in.': 'साइन इन हो गया।',
@@ -79,7 +79,7 @@
     'Last 7 days': 'पिछले 7 दिन', 'By month': 'महीने के अनुसार',
     'Backup & reset': 'बैकअप और रीसेट', 'Download full backup': 'पूरा बैकअप डाउनलोड करें', 'Delete old data': 'पुराना डेटा हटाएँ',
     'No entries in this view.': 'इस सूची में कोई एंट्री नहीं।', 'No records in this view.': 'इस सूची में कोई रिकॉर्ड नहीं।',
-    'No entries yet.': 'अभी कोई एंट्री नहीं।', 'No expenses yet.': 'अभी कोई खर्च नहीं।', 'Loading…': 'लोड हो रहा है…', 'Needs you': 'आपके लिए काम', 'Approve': 'मंज़ूर करें', 'Open': 'खोलें', 'no AI check yet': 'अभी AI जाँच नहीं', 'paid back': 'वापस किए', 'returned': 'वापस किए', 'confirm you got it': 'पुष्टि करें कि मिल गए',
+    'No entries yet.': 'अभी कोई एंट्री नहीं।', 'No expenses yet.': 'अभी कोई खर्च नहीं।', 'Loading…': 'लोड हो रहा है…', 'Money': 'पैसे', 'Photocopy': 'फोटोकॉपी', 'Growth': 'ग्रोथ', '3-year plan': '3 साल की योजना', 'Enter last month profit': 'पिछले महीने का मुनाफ़ा डालें', 'Tap a missed day to mark it as an off day (shop closed / worker on leave).': 'छूटे दिन को छुट्टी बनाने के लिए उस पर दबाएँ।', 'Mark as off day': 'छुट्टी का दिन करें', 'Remove off day': 'छुट्टी हटाएँ', 'Reason (optional)': 'कारण (वैकल्पिक)', 'Needs you': 'आपके लिए काम', 'Approve': 'मंज़ूर करें', 'Open': 'खोलें', 'no AI check yet': 'अभी AI जाँच नहीं', 'paid back': 'वापस किए', 'returned': 'वापस किए', 'confirm you got it': 'पुष्टि करें कि मिल गए',
     'No': 'नहीं', 'Add': 'जोड़ें', 'Calendar': 'कैलेंडर', 'New plan draft waiting for your agreement': 'नई योजना आपकी सहमति का इंतज़ार कर रही है', 'recent days without AI check': 'हाल के दिन बिना AI जाँच',
     'All done ✓': 'सब हो गया ✓', 'profit, all businesses': 'मुनाफ़ा, सभी व्यापार', 'Goal': 'लक्ष्य', 'Ready to take': 'निकालने लायक', 'profit in shop': 'दुकान में मुनाफ़ा', 'All businesses & goal': 'सभी व्यापार और लक्ष्य',
     'Today': 'आज', 'Shop': 'दुकान', 'Grow': 'बढ़ें', 'More': 'और', 'Entries': 'एंट्री', 'Money': 'पैसे', 'Reports': 'रिपोर्ट', 'Next step': 'अगला क़दम', 'This week': 'इस हफ़्ते', 'places filled': 'जगहें भरी', 'options': 'विकल्प', 'shortlist': 'शॉर्टलिस्ट', 'checking': 'जाँच', 'decided': 'तय', 'running': 'चालू',

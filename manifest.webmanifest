@@ -1,6 +1,6 @@
 {
-  "name": "Daily Shop Ledger",
-  "short_name": "Shop Ledger",
+  "name": "Family Business",
+  "short_name": "Family Business",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
