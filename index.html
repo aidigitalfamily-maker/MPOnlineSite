@@ -38,11 +38,11 @@
 <section class="panel" data-opanel="given"><h2>Money in / out</h2><div id="gSummary"></div><details class="addbox"><summary class="btn">+ Add record</summary><div id="oForm" style="margin-top:12px"></div></details><div class="tabs" style="margin-top:14px"><button class="tab gtab active" data-gfilter="open">Loans open</button><button class="tab gtab" data-gfilter="owner">Owner money</button><button class="tab gtab" data-gfilter="all">All</button></div><div id="ownerGiven"></div></section>
 <section class="panel" data-opanel="backup"><h2>Backup &amp; reset</h2><div class="section" style="margin-top:0">Overall summary (all stored data)</div><div id="bk_summary"><p class="muted">Loading…</p></div>
 <div class="section">1. Download a full backup</div><p class="muted">Saves every entry, money-given record, expense and history row, with the summary, in one JSON file. Keep it safe (e.g. Google Drive); you can also give it to an AI to analyse.</p><div class="actions" style="margin-top:0"><button class="btn" id="bk_download">Download full backup</button></div>
-<div class="section">2. Delete old data (only after backup)</div><p class="muted">Deletes daily entries and expenses up to the end of the chosen month, and money-given records that are already marked "All done". Money not yet returned is always kept. This cannot be undone.</p>
+<div class="section">2. Delete old data (only after backup)</div><p class="muted">First saves a permanent summary of every deleted month (gross profit, expenses, net profit, profit taken), so <b>By month</b> on the Dashboard keeps all months. Then deletes daily entries and expenses up to the end of the chosen month, and loans already settled before that. The current month is never deleted, and open loans and the owner's money are always kept. This cannot be undone.</p>
 <div class="grid"><div class="field"><label>Delete everything up to end of</label><input id="bk_date" type="month"></div><div class="field"><label>Type DELETE to confirm</label><input id="bk_confirm" type="text" autocomplete="off" placeholder="DELETE"></div></div>
 <div class="actions"><button class="btn danger" id="bk_delete" disabled>Delete old data</button></div><p id="bk_msg" class="muted"></p></section></div>
 </section>
 <div id="globalMsg" class="muted"></div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=33"></script><script src="i18n.js?v=33"></script><script src="app.js?v=33"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=34"></script><script src="i18n.js?v=34"></script><script src="app.js?v=34"></script>
 </body></html>
