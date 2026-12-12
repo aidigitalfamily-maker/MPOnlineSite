@@ -5,6 +5,8 @@ window.APP_CONFIG = {
   // Shop rules used in the "Copy for AI" text. Change these if your numbers change.
   SHOP: {
     float: 10000, rate_tx: 30, rate_other: 150,
+    // Show the owner a red alert if the day's entry is still missing after this time (Mon–Sat; Sunday is off).
+    remind_after: '21:30', off_days: [0],
     // How to read lines in the pasted histories. Edit/add as you learn more.
     patterns: [
       'IMPS ... FIN-XX909-Anjana = money moved from the shop Fino account to SBI (internal, not a customer).',
