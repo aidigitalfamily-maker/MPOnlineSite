@@ -297,7 +297,8 @@
   const aiEarn=ai.length?{tx:(aiTot.sbi_cust+aiTot.fino_cust)*Number(SHOP.rate_tx),ow:aiTot.other_work*Number(SHOP.rate_other),mp:aiTot.mp_comm,cash:aiTot.cash_work}:null,aiAll=aiEarn?aiEarn.tx+aiEarn.ow+aiEarn.mp+aiEarn.cash:0,pc=v=>aiAll>0?Math.round(v/aiAll*100)+'%':'-';
   let plans=[];try{const {data}=await sb.from('monthly_plan').select('*');plans=data||[];}catch(e){}const planFor=m=>(plans.find(x=>x.month===m)||{}).plan;
   const P=SHOP.profile||{},chg=(x,y)=>y?` (${x>=y?'+':'−'}${R(Math.abs(x-y))} vs ${R(y)})`:'';
-  return [`You are a practical small-business advisor. Review this ${isY?'year':'month'} for a small photocopy and online-services shop in India and give clear, specific suggestions. Use simple language. Numbers are in Indian rupees.`,'',
+  return [`You are a practical small-business advisor. Review this ${isY?'year':'month'} for a small photocopy and online-services shop in India and give clear, specific suggestions. Use simple language. Numbers are in Indian rupees.`,
+  'SCOPE: help me RUN THIS SHOP BETTER - more profit, services to add, pricing, costs, timings, the worker, local marketing. Take the shop as it is; do not suggest closing it, renting it out or changing the business (we discuss that separately at family-business level).','',
   'SHOP PROFILE',`- Location: ${P.location||'-'}`,`- Staff and hours: ${P.staff||'-'}`,'- Services and typical prices:',...(P.services||[]).map(x=>'  • '+x),`- Owner's goals: ${P.goals||'-'}`,`- Known busy seasons: ${P.seasons||'-'}`,'',
   'HOW THE NUMBERS WORK',`- The shop keeps ${R(fl)} of working money (float) in SBI, MP Online wallet, Fino and Cash. Above that is the owner's own money (put in / taken back) or profit, which the owner takes out every few days.`,
   '- Day profit = closing balance − start-of-day balance, ignoring owner money and loans. It includes cash work (photocopy, lamination) and is reduced by expenses paid from shop money that day.',
@@ -331,7 +332,7 @@
   '1. A short verdict: how did the shop do, and what are the 2–3 main reasons (trend vs previous period)?',
   '2. Costs: is each expense category reasonable for a shop like this? Where can I save?',
   '3. Days and timing: which weekdays/dates are weak or strong, and what to do about the weak ones (offers, timings, outreach).',
-  '4. Growth ideas for a shop near a tehsil, court and market: services to add or promote, pricing changes, simple local marketing, and whether a new machine (e.g. colour printer) or second worker would pay off. Give rough numbers.',
+  '4. Ways to earn more in THIS shop near a tehsil, court and market: services to add or promote, pricing changes, simple local marketing, and whether a new machine (e.g. colour printer) would pay off. Give rough numbers.',
   '5. Risks: unreturned loans, money handling, missed entries, low wallet/cash days, dependence on one worker.',
   `6. Exactly 3 actions for the next ${isY?'year':'month'}, each with a measurable target. Write them at the end as three lines starting with "PLAN 1:", "PLAN 2:", "PLAN 3:" so I can save them.`,
   '7. Any data I should start tracking to make the next review better.'])].filter(x=>x!=='').join('\n');}
@@ -521,8 +522,8 @@
  function growthText(st,topic='overall'){const g=G.goal,P=SHOP.profile||{},R=m0,mx=st.mix,tp=topic.split(':'),place=tp[0]==='place'?G.assets.find(a=>a.id===tp[1]):null,biz=tp[0]==='biz'?(BIZ||BDEF).list.find(b=>b.id===tp[1]):null;
   const plLine=x=>`- ${x.name}: ${[x.loc,x.size,x.road&&'road: '+x.road,x.use&&'use: '+x.use,x.notes].filter(Boolean).join('; ')||'(no details yet)'}`;
   const focus=topic==='plan'?'the 3-YEAR PLAN: is it realistic, which ideas to start when (in what order), how to use the money year by year, and what monthly-income and business-count milestones to set for each year.':topic==='overall'?'the WHOLE family business: priorities, where to invest the money, which places to develop first, and how to reach the goal.'
-   :topic==='photo'?'growing the PHOTOCOPY + ONLINE SERVICES SHOP: services to add or push, pricing, timings, local marketing, reducing costs, and what the numbers say.'
-   :biz?`the small business "${biz.name}": is it worth growing, how to make it earn more, or should it stay small / change.`
+   :topic==='photo'?'the PHOTOCOPY + ONLINE SERVICES SHOP as ONE ASSET of the family business (not day-to-day running, which we handle separately). Is it the best use of that place, our money and our time? Compare honestly: keep it as is, grow it (bigger services / second outlet), convert the space to RENT (estimate the rent it could fetch vs its current profit after salary and effort), or switch to a different business there. Judge against our rental income and the monthly income goal.'
+   :biz?`the small business "${biz.name}" as ONE ASSET of the family business: is it worth our time and the space? Compare keeping it, growing it, renting the space out (estimate the rent), or replacing it with a better business. Judge against our rental income and the monthly income goal.`
    :place?`what the place "${place.name}" (${place.loc}) should be used for: best business or rental use, what is nearby and in demand, investment, payback, risks, and what to check on the ground. Ask me for any missing detail of this place.`:'the business.';
   const myChecks=G.checks.filter(c=>(c.topic||'overall')===topic),last=myChecks[myChecks.length-1],ideas=G.ideas.filter(i=>i.status!=='dropped'&&(topic==='overall'||(place&&i.place===place.name)||(topic==='photo'&&/current shop|photocopy/i.test(i.place||''))||(biz&&(i.place||'').toLowerCase().includes(biz.name.toLowerCase().split(' ')[0]))));
   const shopLines=['BUSINESS: photocopy + online services shop (near Garhi, Sohagpur). One worker, 11 AM-9 PM, Mon-Sat. Services: '+(P.services||[]).join('; ')+'.',
