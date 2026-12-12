@@ -32,7 +32,8 @@ The anon key is intended to be public in a browser app; database access is restr
 9. `schema_v8.sql` – worker can see owner money records (Money in / out today)
 10. `schema_v9.sql` – permanent monthly summaries kept by Backup & reset
 11. `schema_v10.sql` – daily AI result, missed customer requests, month plan
-12. `import_history.sql` – one-time import of the old Google Sheet data (29 Oct – 28 Nov 2026)
+12. `schema_v11.sql` – Growth tab storage (goal, places, ideas, AI growth checks)
+13. `import_history.sql` – one-time import of the old Google Sheet data (29 Oct – 28 Nov 2026)
 
 ## 2. Deploy free on GitHub Pages
 1. Create a GitHub repository, e.g. `daily-shop-ledger`.
