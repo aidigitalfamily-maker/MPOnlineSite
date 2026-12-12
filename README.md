@@ -28,6 +28,7 @@ The anon key is intended to be public in a browser app; database access is restr
 5. `schema_v4.sql` – owner delete (per record and backup & reset)
 6. `schema_v5.sql` – one entry per worker per date
 7. `schema_v6.sql` – owner money added/removed (not profit)
+8. `schema_v7.sql` – Money tab: given / taken, owner / non-owner (moves old owner money records into it)
 8. `import_history.sql` – one-time import of the old Google Sheet data (29 Oct – 28 Nov 2026)
 
 ## 2. Deploy free on GitHub Pages
