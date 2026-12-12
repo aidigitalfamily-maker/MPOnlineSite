@@ -237,7 +237,7 @@
   let logged=0,missed=0,work=0,cells='';
   for(let i=0;i<lead;i++)cells+='<div class="cday empty"></div>';
   for(let d=1;d<=days;d++){const ds=`${calMonth}-${String(d).padStart(2,'0')}`,e=by[ds],off=offDay(ds),fut=ds>today,isT=ds===today;let cls,sub='';
-   if(e){cls=e.status==='approved'?'ok':e.status==='correction_required'?'corr':'pend';sub=m0(e.total_balance).replace('₹','');}
+   if(e){cls=e.status==='approved'?'ok':e.status==='correction_required'?'corr':'pend';sub=new Date(e.created_at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(/\s?(am|pm)/i,m=>m.trim().toLowerCase());}
    else if(fut||ds<first)cls='empty';else if(off){cls='off';sub=T('off');}else if(isT){cls='wait';sub=T('due');}else{cls='miss';sub=T('missed');}
    if(!off&&!fut&&ds>=first){work++;if(e)logged++;else if(!isT)missed++;}
    cells+=`<div class="cday ${cls}${isT?' today':''}"${e?` data-id="${e.id}"`:''}><b>${d}</b><small>${sub}</small></div>`;}
