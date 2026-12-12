@@ -9,6 +9,23 @@ window.APP_CONFIG = {
     remind_after: '21:30', off_days: [0],
     // Monthly target for the shop (sum of day profits). 0 = automatic: last month + 10%.
     monthly_target: 0,
+    // Costs that must be logged every month (Expenses tab). A red alert stays until they are added.
+    required_costs: ['Rent', 'Salary', 'Electricity'],
+    // Shop profile used in the monthly / yearly Business review prompt. Edit freely.
+    profile: {
+      location: 'Small shop near the tehsil office, the court and the market.',
+      staff: 'Run by one worker only; the owner is not at the shop day to day. Open 11 AM to 9 PM, Monday to Saturday; Sunday off.',
+      services: [
+        'Photocopy (about ₹2 per page), printing, lamination (about ₹20)',
+        'MP Online forms and applications (about ₹50–100 each, plus MP Online commission)',
+        'Train / bus ticket booking (about ₹50)',
+        'Cash withdrawal / AEPS and money transfer through SBI and Fino (about ₹10–20 per ₹1,000)',
+        'Recharges and bill payments (small commission)',
+        'Court / tehsil related typing, forms and documents'
+      ],
+      goals: 'Grow profit, cut unnecessary costs, decide whether to add services or machines (e.g. colour printer), and decide on staffing.',
+      seasons: 'Not known yet (owner will ask the worker).'
+    },
     // How to read lines in the pasted histories. Edit/add as you learn more.
     patterns: [
       'IMPS ... FIN-XX909-Anjana = money moved from the shop Fino account to SBI (internal, not a customer).',
