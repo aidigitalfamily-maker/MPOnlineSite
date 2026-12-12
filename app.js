@@ -242,7 +242,7 @@
   const t=(ic,l,v,sub)=>`<div class="tile"><div class="muted">${ic} ${T(l)}</div><div class="totals">${v}</div><div class="muted">${sub}</div></div>`;
   box.innerHTML=`<div class="toolbar" style="margin-bottom:8px"><h2 style="margin:0">${T('My month')}</h2><span class="muted">${new Date(mon+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</span></div>
   ${tg?`<div class="target"><div class="toolbar"><b>🎯 ${T('Shop target')}</b><b>${pc}%</b></div><div class="tbar"><i style="width:${Math.min(100,Math.max(0,pc))}%"></i></div><div class="muted">${m0(er)} ${T('of')} ${m0(tg)}${er<tg?` · ${m0(r2(tg-er))} ${T('to go')}${left?` · ~${m0(Math.ceil((tg-er)/left))}/${T('day')} ${T('for')} ${left} ${T('days left')}`:''}`:` · 🎉 ${T('Target reached!')}`}</div></div>`:''}
-  <div class="tiles" style="margin-top:10px">${t('⏰','On time',`${ontime}/${work}`,T('entries by')+' '+cut)}${t('🔥','Streak',`${streak} ${T(streak===1?'day':'days')}`,T('working days in a row'))}${t('📋','Histories pasted',`${pasted}/${logged}`,T('days with history'))}</div>
+
   ${best&&best.estimated_profit>0?`<div class="bestday">🏆 ${T('Best day this month')}: <b>${new Date(best.date+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</b> · ${m0(best.estimated_profit)}${best.date===dshift(today,-1)||best.date===today?' · '+T('great work!'):''}</div>`:''}`;}
  // ---- Calendar + in-app alerts (owner) ----
  let calMonth=todayStr().slice(0,7);
