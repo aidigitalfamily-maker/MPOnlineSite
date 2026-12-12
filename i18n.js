@@ -79,7 +79,7 @@
     'Last 7 days': 'पिछले 7 दिन', 'By month': 'महीने के अनुसार',
     'Backup & reset': 'बैकअप और रीसेट', 'Download full backup': 'पूरा बैकअप डाउनलोड करें', 'Delete old data': 'पुराना डेटा हटाएँ',
     'No entries in this view.': 'इस सूची में कोई एंट्री नहीं।', 'No records in this view.': 'इस सूची में कोई रिकॉर्ड नहीं।',
-    'No entries yet.': 'अभी कोई एंट्री नहीं।', 'No expenses yet.': 'अभी कोई खर्च नहीं।', 'Loading…': 'लोड हो रहा है…',
+    'No entries yet.': 'अभी कोई एंट्री नहीं।', 'No expenses yet.': 'अभी कोई खर्च नहीं।', 'Loading…': 'लोड हो रहा है…', 'Net with owner': 'मालिक के साथ कुल हिसाब', 'shop owes owner': 'दुकान को मालिक को देने हैं', 'owner owes shop': 'मालिक को दुकान को देने हैं',
     "Shop's own money": 'दुकान का अपना पैसा', 'Above float (profit)': 'फ़्लोट से ऊपर (मुनाफ़ा)', 'Above float': 'फ़्लोट से ऊपर',
     'Money in / out': 'पैसे लेन-देन', 'Non-owner': 'बाहरी व्यक्ति', 'Owner': 'मालिक', 'Shop gave money': 'दुकान ने पैसे दिए', 'Shop took money': 'दुकान ने पैसे लिए',
     'Owner took money': 'मालिक ने पैसे लिए', 'Owner put money in': 'मालिक ने पैसे डाले', 'Add a record': 'रिकॉर्ड जोड़ें', '+ Add record': '+ रिकॉर्ड जोड़ें',
