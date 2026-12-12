@@ -79,7 +79,8 @@
     'Last 7 days': 'पिछले 7 दिन', 'By month': 'महीने के अनुसार',
     'Backup & reset': 'बैकअप और रीसेट', 'Download full backup': 'पूरा बैकअप डाउनलोड करें', 'Delete old data': 'पुराना डेटा हटाएँ',
     'No entries in this view.': 'इस सूची में कोई एंट्री नहीं।', 'No records in this view.': 'इस सूची में कोई रिकॉर्ड नहीं।',
-    'No entries yet.': 'अभी कोई एंट्री नहीं।', 'No expenses yet.': 'अभी कोई खर्च नहीं।', 'Loading…': 'लोड हो रहा है…'
+    'No entries yet.': 'अभी कोई एंट्री नहीं।', 'No expenses yet.': 'अभी कोई खर्च नहीं।', 'Loading…': 'लोड हो रहा है…',
+    '⟳ Refresh': '⟳ रीफ़्रेश', 'Date given': 'किस तारीख को दिया', 'Given on (date)': 'दिया गया (तारीख)', 'Returned on (date, if returned)': 'वापस मिला (तारीख, अगर मिला)'
   };
   window.LANG = lang;
   window.T = s => (lang === 'hi' && D[s]) || s;

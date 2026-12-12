@@ -10,7 +10,7 @@
 </style>
 </head>
 <body>
-<header class="top"><div><h1>Daily Shop Ledger</h1><small>Daily balances · review · approval</small></div><div class="actions" style="margin:0"><button id="langBtn" class="btn secondary">हिंदी</button><button id="logout" class="btn secondary hidden">Sign out</button></div></header>
+<header class="top"><div><h1>Daily Shop Ledger</h1><small>Daily balances · review · approval</small></div><div class="actions" style="margin:0"><button id="langBtn" class="btn secondary">हिंदी</button><button id="refreshBtn" class="btn secondary hidden" title="Reload latest data">⟳ Refresh</button><button id="logout" class="btn secondary hidden">Sign out</button></div></header>
 <main class="wrap">
 <section id="setup" class="panel"><h2>Connect your free database</h2><p class="muted">Add your Supabase project URL and public anon key in <b>config.js</b> before deploying. Setup instructions are in README.md.</p></section>
 <section id="login" class="panel hidden"><h2>Sign in</h2><div class="grid"><div class="field wide"><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com"></div><div class="field wide"><label>Password</label><input id="password" type="password" autocomplete="current-password"></div></div><div class="actions"><button class="btn" id="signIn">Sign in</button></div><p id="loginMsg" class="muted"></p></section>
@@ -29,7 +29,7 @@
 <p id="correctionNote" class="notice hidden"></p><div class="actions"><button class="btn" id="submitEntry">Submit for approval</button><button class="btn secondary" id="cancelEdit">Cancel</button></div><p id="formMsg" class="muted"></p></section></div>
 <section class="panel" data-wpanel="mine"><h2>My submissions</h2><div id="myEntries"></div></section>
 <section class="panel" data-wpanel="lent"><h2>Money given out</h2><p class="muted">Note down money you gave to someone. When it comes back, tap "Mark returned"; the owner will then confirm.</p>
-<div class="grid"><div class="field"><label>Given to (person)</label><input id="g_person" type="text" placeholder="Name"></div><div class="field"><label>Amount (₹)</label><input id="g_amount" type="number" min="0" step="0.01"></div><div class="field wide"><label>Note (optional)</label><input id="g_note" type="text" placeholder="Reason / details"></div></div>
+<div class="grid"><div class="field"><label>Given to (person)</label><input id="g_person" type="text" placeholder="Name"></div><div class="field"><label>Amount (₹)</label><input id="g_amount" type="number" min="0" step="0.01"></div><div class="field"><label>Date given</label><input id="g_date" type="date"></div><div class="field wide"><label>Note (optional)</label><input id="g_note" type="text" placeholder="Reason / details"></div></div>
 <div class="actions"><button class="btn" id="g_add">Save</button></div><p id="g_msg" class="muted"></p>
 <div class="section">My records</div><div id="myGiven"></div></section>
 </div>
@@ -47,5 +47,5 @@
 </section>
 <div id="globalMsg" class="muted"></div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=13"></script><script src="i18n.js?v=13"></script><script src="app.js?v=13"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=14"></script><script src="i18n.js?v=14"></script><script src="app.js?v=14"></script>
 </body></html>
