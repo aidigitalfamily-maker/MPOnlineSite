@@ -112,7 +112,8 @@
   const p=pv.data[0],g=gv.data,fw=mFlows(g)[bd]||noFlow,mo=mOpen(g,bd),own=ownMoney(r.total_balance,mo),tot=Number(r.total_balance),tk=Number(r.profit_taken||0),adj=Number(r.owner_adjustment||0),ptk=p?Number(p.profit_taken||0):0,padj=p?Number(p.owner_adjustment||0):0,open=p?r2(Number(p.total_balance)-ptk+padj):null,bp=open===null?null:r2(tot-open-fw.in+fw.out),fl=Number(SHOP.float);
   return ['You are helping the owner of a small photocopy and online-services shop in India check one day\'s earnings. Please read everything below and answer the questions at the end.','',
   'HOW THE SHOP WORKS',
-  `- The shop keeps a float of about ${money(fl)} spread across SBI, MP Online, Fino and Cash. Money above the float is profit; the owner takes it out every few days, bringing the shop back to the float.`,
+  `- The shop needs ${money(fl)} of its own working money (the float), spread across SBI, MP Online, Fino and Cash. Everything above it is either the OWNER'S OWN MONEY (he sometimes puts money in and later takes it back; logged in the app's Money tab) or PROFIT. The owner takes profit out every few days.`,
+  '- Loans with other people (shop lent money to someone, or borrowed from someone) are also logged in the Money tab; they are not profit and not a loss.',
   '- The worker records CLOSING balances at the end of the day. Any profit the owner takes is taken AFTER that closing and logged separately, so it lowers the next day\'s starting balance.',
   `- Each customer transaction on SBI or Fino earns the shop about ${money(SHOP.rate_tx)} (MP Online: see its actual commission below). Other work (forms, applications, certificates, etc.) earns about ${money(SHOP.rate_other)}.`,
   '- Transfers between the shop\'s own accounts (SBI, MP Online wallet, Fino, cash top-ups/withdrawals by the shop) are internal and earn nothing. Ignore them.',
