@@ -386,8 +386,8 @@
 
   <div class="gcard ${bad?'gbad':''}"><b>📊 ${T('Data health')} (${T('this month')})</b><div class="muted" style="margin-top:4px">${T('Entries')}: ${st.logged}/${st.work} · <b class="${bad?'down':''}">${T('Histories pasted')}: ${st.hist}/${st.logged}${st.logged?` (${hp}%)`:''}</b> · ${T('AI checked')}: ${st.aiD}/${st.logged}</div>${bad?`<div style="margin-top:6px">⚠ ${T('Without pasted histories the AI cannot see photocopy vs forms vs transactions. Ask the worker to paste all 3 every day.')}</div>`:''}</div>
 
-  <div class="gcard"><div class="toolbar"><b>🧠 ${T('Growth check (AI)')}</b><span class="muted">${T('monthly')}</span></div><div class="muted">${T('Short answer: verdict, top 3 opportunities with money and payback, go/wait/drop on your ideas, one experiment. Copy → paste in your AI chat → paste the whole answer below.')}</div>
-   <div class="actions"><button class="btn" id="gCopy">🧾 ${T('Copy growth check')}</button></div><div class="field"><textarea id="gAns" placeholder="${T('Paste the AI answer here')}"></textarea></div><div class="actions"><button class="btn secondary" id="gSaveAns">${T('Save answer')}</button></div><p class="muted" id="gMsg"></p>
+  <div class="gcard"><div class="toolbar"><b>🧠 ${T('Growth check (AI)')}</b><span class="muted">${T('monthly')}</span></div><div class="muted">${T('1) Copy growth check and paste it in your AI chat. 2) Discuss as long as you like. 3) Type FINAL - the AI gives a short final block. 4) Paste only that final block here: it saves the advice, adds new ideas and updates your places.')}</div>
+   <div class="actions"><button class="btn" id="gCopy">🧾 ${T('Copy growth check')}</button></div><div class="field"><textarea id="gAns" placeholder="${T('Paste the FINAL block here')}"></textarea></div><div class="actions"><button class="btn secondary" id="gSaveAns">${T('Save final answer')}</button></div><p class="muted" id="gMsg"></p>
    ${G.checks.slice().reverse().slice(0,6).map((c,i)=>`<details class="more"${i===0?' open':''}><summary>${fmtDay(c.at.slice(0,10))}</summary><pre class="hist gans">${esc(c.text)}</pre></details>`).join('')}</div>
 
   <div class="gcard"><b>💡 ${T('Ideas')}</b>
@@ -410,9 +410,9 @@
   qa('[data-is]').forEach(sel=>sel.onchange=async()=>{const i=G.ideas.find(x=>x.id===sel.dataset.is);i.status=sel.value;i.updated=new Date().toISOString();await saveGrowth();renderGrowth();});
   qa('[data-id-del]').forEach(b=>b.onclick=async()=>{if(!confirm(T('Delete this idea?')))return;G.ideas=G.ideas.filter(x=>x.id!==b.dataset.idDel);await saveGrowth();renderGrowth();});
   q('#iAdd').onclick=async()=>{const t=q('#iTitle').value.trim();if(!t){q('#iMsg').textContent=T('Write the idea first.');return;}G.ideas.push({id:'i'+Date.now(),title:t,place:q('#iPlace').value,status:q('#iStat').value,invest:Number(q('#iInv').value)||0,profit:Number(q('#iPro').value)||0,note:'',at:new Date().toISOString()});if(await saveGrowth(q('#iMsg')))renderGrowth();};
-  q('#gCopy').onclick=async()=>{const txt=growthText(st);try{await navigator.clipboard.writeText(txt);q('#gMsg').textContent=T('Copied ✓ – paste into ChatGPT / Claude, then paste its whole answer below.');}catch(e){dl('growth-check-'+todayStr()+'.txt',txt,'text/plain');q('#gMsg').textContent=T('Copy blocked – downloaded instead');}};
-  q('#gSaveAns').onclick=async()=>{const raw=q('#gAns').value.replace(/[`*]/g,'').trim();if(!raw){q('#gMsg').textContent=T('Paste the AI answer first.');return;}const added=[];raw.split('\n').forEach(l=>{const m=l.trim().replace(/^[-•>\s]+/,'').match(/^IDEA\s*:\s*(.+)$/i);if(!m)return;const [t,pl,inv,pro]=m[1].split('|').map(x=>(x||'').trim());if(!t||G.ideas.some(x=>x.title.toLowerCase()===t.toLowerCase()))return;const n=x=>Number(String(x||'').replace(/[^0-9.]/g,''))||0;G.ideas.push({id:'i'+Date.now()+added.length,title:t,place:pl||'',status:'idea',invest:n(inv),profit:n(pro),note:T('from AI')+' '+todayStr(),at:new Date().toISOString()});added.push(t);});
-   G.checks.push({at:new Date().toISOString(),text:raw.split('\n').filter(l=>!/^\s*[-•>]?\s*IDEA\s*:/i.test(l)).join('\n').trim()});if(await saveGrowth(q('#gMsg'))){renderGrowth().then(()=>{$('gMsg').textContent=T('Saved.')+(added.length?' '+T('New ideas added')+': '+added.join(', '):'');});}};}
+  q('#gCopy').onclick=async()=>{const txt=growthText(st);try{await navigator.clipboard.writeText(txt);q('#gMsg').textContent=T('Copied ✓ – paste into ChatGPT / Claude and discuss. Type FINAL at the end, then paste that block below.');}catch(e){dl('growth-check-'+todayStr()+'.txt',txt,'text/plain');q('#gMsg').textContent=T('Copy blocked – downloaded instead');}};
+  q('#gSaveAns').onclick=async()=>{const raw=q('#gAns').value.replace(/[`*]/g,'').trim();if(!raw){q('#gMsg').textContent=T('Paste the AI answer first.');return;}const added=[];const upd=[];raw.split('\n').forEach(l=>{const pm=l.trim().replace(/^[-•>\s]+/,'').match(/^PLACE\s*:\s*(.+)$/i);if(pm){const [nm,loc,size,road,use,notes]=pm[1].split('|').map(x=>(x||'').trim());if(!nm)return;let a=G.assets.find(x=>x.name.toLowerCase()===nm.toLowerCase());if(!a){a={id:'a'+Date.now()+upd.length,name:nm,loc:'',size:'',road:'',use:'',notes:''};G.assets.push(a);}Object.entries({loc,size,road,use,notes}).forEach(([k,v])=>{if(v)a[k]=v;});upd.push(nm);return;}const m=l.trim().replace(/^[-•>\s]+/,'').match(/^IDEA\s*:\s*(.+)$/i);if(!m)return;const [t,pl,inv,pro]=m[1].split('|').map(x=>(x||'').trim());if(!t||G.ideas.some(x=>x.title.toLowerCase()===t.toLowerCase()))return;const n=x=>Number(String(x||'').replace(/[^0-9.]/g,''))||0;G.ideas.push({id:'i'+Date.now()+added.length,title:t,place:pl||'',status:'idea',invest:n(inv),profit:n(pro),note:T('from AI')+' '+todayStr(),at:new Date().toISOString()});added.push(t);});
+   G.checks.push({at:new Date().toISOString(),text:raw.split('\n').filter(l=>!/^\s*[-•>]?\s*(IDEA|PLACE)\s*:/i.test(l)&&!/^=+.*=+$/.test(l.trim())).join('\n').trim()});if(await saveGrowth(q('#gMsg'))){renderGrowth().then(()=>{$('gMsg').textContent=T('Saved.')+(added.length?' '+T('New ideas added')+': '+added.join(', ')+'.':'')+(upd.length?' '+T('Places updated')+': '+upd.join(', ')+'.':'');});}};}
  function growthText(st){const g=G.goal,P=SHOP.profile||{},R=m0,mx=st.mix;
   return ['You are a sharp, practical business advisor for a family in Shahdol, Madhya Pradesh (district HQ town: medical college, hospitals, colleges, courts, tehsil, toll naka on the highway). Use Indian small-town context, realistic rupee numbers, and be BRIEF.','',
   `GOAL: ${g.count} businesses earning ${R(g.amount)} ${g.per==='year'?'per year':'per month'} in total by ${g.by}. Built slowly and safely.`,
@@ -425,13 +425,19 @@
   ...((BIZ||BDEF).list.map((b,i)=>`CURRENT BUSINESS ${i+2}: ${b.name}${b.place?' ('+b.place+')':''}, about ${R(bizAvg(b))}/month profit (small, no detailed data).`)),'',
   'IDEAS ALREADY ON THE LIST:',...(G.ideas.filter(i=>i.status!=='dropped').map(i=>`- [${i.status}] ${i.title}${i.place?' @ '+i.place:''}${i.invest?', invest '+R(i.invest):''}${i.profit?', '+R(i.profit)+'/month':''}`)),G.ideas.length?'':'- none yet','',
   G.checks.length?`LAST ADVICE (${G.checks[G.checks.length-1].at.slice(0,10)}):\n${G.checks[G.checks.length-1].text.slice(0,700)}\n`:'',
-  'ANSWER IN EXACTLY THIS FORMAT, MAX 15 SHORT LINES, NO INTRO, NO EXTRA EXPLANATION:',
+  'HOW WE WILL WORK',
+  '- This is the start of a DISCUSSION, not a one-shot answer. Keep every reply short (max 8 lines), simple and practical.',
+  '- First reply: your quick read of the situation in 3-4 lines, then ask me the 2-3 questions that matter most (e.g. about a place, money, time, demand).',
+  '- Then keep discussing: challenge weak ideas, give rough local numbers, suggest what to check on the ground. Help me fill missing details of the places (size, road, current use).',
+  '- When I write FINAL, reply with ONLY the block below and nothing else. I will paste it into my app, so follow the format exactly.','',
+  '=== FINAL FORMAT (only when I write FINAL) ===',
   'VERDICT: <one line on progress toward the goal>',
   'TOP 3:','1. <what> @ <place> · invest ₹X · profit ₹Y/month · payback Z months · first step: <step>','2. ...','3. ...',
-  'IDEAS: <idea>: go / wait / drop - <few words> (one line per open idea; skip if none)',
-  'THIS MONTH: <one experiment for the current shop with a number target>',
-  'DATA: <one line, only if missing data weakens the advice>',
-  'Then 0-3 lines for NEW ideas only, exactly: IDEA: <title> | <place> | <investment number> | <monthly profit number>'].filter(x=>x!=='').join('\n');}
+  'IDEAS: <idea>: go / wait / drop - <few words> (one line per idea we discussed or already on my list)',
+  'THIS MONTH: <one experiment for the photocopy shop with a number target>',
+  'NEXT STEPS: <1-3 things to do or check in the next 30 days>',
+  'IDEA: <title> | <place> | <investment number> | <monthly profit number>   (one line per NEW idea, 0-3 lines)',
+  'PLACE: <place name exactly as in my list> | <location> | <size> | <road-facing / width> | <current use> | <notes>   (one line per place we discussed; leave a part empty if unknown)'].filter(x=>x!=='').join('\n');}
  // ---- Calendar + in-app alerts (owner) ----
  let calMonth=todayStr().slice(0,7);
  const offDay=ds=>(SHOP.off_days||[0]).includes(new Date(ds+'T00:00:00').getDay());
