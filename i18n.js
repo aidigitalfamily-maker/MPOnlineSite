@@ -106,6 +106,8 @@
     'AI result': 'AI नतीजा', 'Save AI result': 'AI नतीजा सेव करें', 'Replace AI result': 'AI नतीजा बदलें', 'check': 'जाँचें', 'expected': 'अनुमानित',
     'Month plan': 'महीने की योजना', 'Save plan': 'योजना सेव करें', "This month's plan": 'इस महीने की योजना',
     'Plan': 'योजना',
+    'Date paid': 'भुगतान की तारीख',
+    'Shop-money expenses are added back to that day’s profit, so use the date the money left the shop.': 'दुकान के पैसे से हुआ खर्च उसी दिन के मुनाफ़े में वापस जोड़ा जाता है, इसलिए वही तारीख डालें जिस दिन पैसा दुकान से गया।',
     'Worker plan (15 days)': 'वर्कर योजना (15 दिन)',
     'Current plan': 'अभी की योजना',
     'ended': 'समाप्त',
