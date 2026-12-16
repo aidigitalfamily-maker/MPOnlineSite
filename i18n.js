@@ -149,7 +149,7 @@
     'Owner took shop money and will put it back.': 'मालिक ने दुकान के पैसे लिए, वापस डालेंगे।',
     'Owner put own money into the shop; shop will give it back later. Not profit.': 'मालिक ने अपने पैसे दुकान में डाले; बाद में वापस मिलेंगे। यह मुनाफ़ा नहीं है।',
     'Money that has to come back: shop gave to someone, or shop took from someone (owner or non-owner). When it is settled, tap the button on the record; the owner will confirm.': 'जो पैसे वापस आने/देने हैं: दुकान ने किसी को दिए, या किसी से लिए (मालिक या बाहरी)। हिसाब होने पर रिकॉर्ड का बटन दबाएँ; मालिक पुष्टि करेंगे।',
-    'Profit taken out': 'निकाला गया मुनाफ़ा', 'Profit you took home after this closing.': 'बंद करने के बाद आपने जो मुनाफ़ा घर ले गए।',
+    'Profit taken out': 'निकाला गया मुनाफ़ा', 'Profit you took out on this day (the closing balance already excludes it).': 'इस दिन आपने जो मुनाफ़ा निकाला (closing balance में यह पहले से नहीं है)', 'Profit you took home after this closing.': 'बंद करने के बाद आपने जो मुनाफ़ा घर ले गए।',
     'Save profit taken': 'मुनाफ़ा सेव करें', 'Money added / removed': 'डाले / निकाले गए पैसे',
     'Your own money put into the shop, or moved out (e.g. to another bank). Not profit.': 'दुकान में डाले गए अपने पैसे, या बाहर भेजे गए (जैसे दूसरे बैंक में)। यह मुनाफ़ा नहीं है।',
     'Type': 'प्रकार', 'Added to shop (+)': 'दुकान में डाले (+)', 'Removed from shop (−)': 'दुकान से निकाले (−)',
