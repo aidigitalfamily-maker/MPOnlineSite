@@ -35,6 +35,7 @@ The anon key is intended to be public in a browser app; database access is restr
 12. `schema_v11.sql` – Growth tab storage (goal, places, ideas, AI growth checks)
 13. `schema_v12.sql` – off days (marked by owner in the calendar, visible to worker); marks 2-3 Dec 2026
 14. `schema_v13.sql` – private storage for rent payment screenshots
+15. `schema_v14.sql` – worker sees all shop loans (also ones the owner logged) and can mark them returned
 15. `import_history.sql` – one-time import of the old Google Sheet data (29 Oct – 28 Nov 2026)
 
 ## 2. Deploy free on GitHub Pages
