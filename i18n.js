@@ -106,6 +106,7 @@
     'AI result': 'AI नतीजा', 'Save AI result': 'AI नतीजा सेव करें', 'Replace AI result': 'AI नतीजा बदलें', 'check': 'जाँचें', 'expected': 'अनुमानित',
     'Month plan': 'महीने की योजना', 'Save plan': 'योजना सेव करें', "This month's plan": 'इस महीने की योजना',
     'Plan': 'योजना',
+    'Money came': 'पैसा कब आया',
     'Shop money outside': 'दुकान का पैसा बाहर',
     'Shop has to pay back': 'दुकान को लौटाना है',
     'Got it back': 'वापस मिल गया',
