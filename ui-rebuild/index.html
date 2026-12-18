@@ -1,5 +1,225 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Family Business</title>
-<meta http-equiv="refresh" content="0; url=../">
-<link rel="canonical" href="../"></head>
-<body><p>The new design is now the main app. <a href="../">Open Family Business</a>.</p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Family Business</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Family Business"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="src/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/styles/tokens.css">
+<link rel="stylesheet" href="src/styles/base.css">
+<link rel="stylesheet" href="src/styles/layout.css">
+<link rel="stylesheet" href="src/styles/components.css">
+<link rel="stylesheet" href="src/styles/screens.css">
+</head>
+<body>
+<!--
+  New design (backup). The live app is the original ../index.html.
+  UI rebuild shell. The original engine (../app.js) finds elements by the IDs, data-* attributes and
+  class names below. Do not rename them – run `npm run test:contract` after any change.
+  Static English text matches the original exactly so ../i18n.js can translate it to Hindi.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-6h-5.6v6H5A1.5 1.5 0 0 1 3.5 19z"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="13.5" rx="2"/><path d="M8.5 6.5V5A1.5 1.5 0 0 1 10 3.5h4A1.5 1.5 0 0 1 15.5 5v1.5M3.5 12.5h17M10.5 12.5v2h3v-2"/></symbol>
+    <symbol id="i-rent" viewBox="0 0 24 24"><path d="M4 20.5V9l8-5.5L20 9v11.5M2.5 20.5h19M9.5 20.5v-5h5v5M9 11.5h.01M15 11.5h.01"/></symbol>
+    <symbol id="i-grow" viewBox="0 0 24 24"><path d="M3.5 17.5 9 12l4 4 7.5-7.5M15 8.5h5.5V14"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v5h-5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4.5h3.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H14M10 16.5 5.5 12 10 7.5M5.5 12H15"/></symbol>
+    <symbol id="i-entry" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-money" viewBox="0 0 24 24"><path d="M7 7.5h10.5M7 11.5h10.5M12.5 7.5c3 0 3 4 0 4H8l6.5 7"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="24" rx="3"/><path d="M11 4v24M15 11h8M15 16h8M15 21h5"/></svg></span>
+    <h1>Family Business</h1>
+  </div>
+  <div class="actions">
+    <button id="langBtn" class="btn secondary" type="button">हिंदी</button>
+    <button id="peekBtn" class="btn secondary hidden" type="button" title="See the worker screen"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="lbl">Worker view</span></button>
+    <button id="refreshBtn" class="btn secondary hidden" type="button" title="Reload latest data"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span class="lbl">Refresh</span></button>
+    <button id="logout" class="btn secondary hidden" type="button"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span class="lbl">Sign out</span></button>
+  </div>
+</header>
+<div id="peekBar" class="peekbar hidden" role="status">
+  <div><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> <span>Owner preview of the worker screen</span> · <b id="peekName"></b> · <span>read-only</span></div>
+  <button id="peekExit" class="btn" type="button">Back to owner</button>
+</div>
+<div id="offline" class="offline hidden" role="status"><span>You are offline. Changes will not be saved until the connection is back.</span></div>
+
+<main class="wrap" id="main" tabindex="-1">
+
+<section id="setup" class="panel gate">
+  <h2>Connect your free database</h2>
+  <p class="muted">Add your Supabase project URL and public anon key in <b>config.js</b> before deploying. Setup instructions are in README.md.</p>
+</section>
+
+<section id="login" class="panel gate hidden" aria-labelledby="loginTitle">
+  <div class="gate-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="24" rx="3"/><path d="M11 4v24M15 11h8M15 16h8M15 21h5"/></svg></div>
+  <h2 id="loginTitle">Sign in</h2>
+  <form class="grid" onsubmit="return false" novalidate>
+    <div class="field wide"><label for="email">Email</label><input id="email" type="email" autocomplete="username" inputmode="email" placeholder="you@example.com"></div>
+    <div class="field wide"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"></div>
+    <div class="actions wide"><button class="btn" id="signIn" type="submit">Sign in</button></div>
+  </form>
+  <p id="loginMsg" class="muted" role="status" aria-live="polite"></p>
+</section>
+
+<section id="app" class="hidden">
+  <div class="toolbar hello"><div><h2 id="welcome">Welcome</h2><div class="muted" id="roleText"></div></div><button class="btn" id="newEntry" type="button">+ New daily entry</button></div>
+
+  <!-- ============ WORKER ============ -->
+  <div id="workerView" class="hidden">
+    <nav class="otabs wtabs" aria-label="Worker sections">
+      <button class="otab" type="button" data-wtab="today"><svg class="ic" aria-hidden="true"><use href="#i-entry"/></svg><span>Today's entry</span></button>
+      <button class="otab" type="button" data-wtab="mine"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span>My entries</span><span class="badge hidden" id="bCorr"></span></button>
+      <button class="otab" type="button" data-wtab="lent"><svg class="ic" aria-hidden="true"><use href="#i-money"/></svg><span>Money</span></button>
+    </nav>
+
+    <div data-wpanel="today">
+      <section class="panel wloans hidden" id="wLoans"></section>
+      <section class="panel" id="wScore"></section>
+      <div id="todayDone" class="panel hidden"></div>
+      <section class="panel entryform" id="entryPanel">
+        <h2 id="formTitle">Daily balance entry</h2>
+        <div id="lockMsg" class="notice hidden"></div>
+        <div class="grid"><div class="field"><label for="entry_date">Entry date</label><input id="entry_date" type="date"></div></div>
+        <div id="startInfo" class="notice hidden"></div>
+        <div class="section">Account balances (₹)</div>
+        <div class="grid bal">
+          <div class="field"><label for="sbi">SBI</label><input id="sbi" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="field"><label for="mp_online">MP Online</label><input id="mp_online" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="field"><label for="fino">Fino</label><input id="fino" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="field"><label for="cash">Cash</label><input id="cash" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="field wide ledger-total"><label for="total">Total balance (calculated: SBI + MP Online + Fino + Cash)</label><output class="totals" id="total" aria-live="polite">₹0.00</output><div id="todayChange" class="muted"></div></div>
+        </div>
+        <div class="section">Today's transaction history</div>
+        <p class="muted">Copy today's full transaction list from each website and paste it below.</p>
+        <div class="grid">
+          <div class="field wide"><label for="sbi_tx">SBI transaction history (paste)</label><textarea id="sbi_tx" class="paste" placeholder="Paste today's SBI transactions here"></textarea></div>
+          <div class="field wide"><label for="mp_tx">MP Online transaction history (paste)</label><textarea id="mp_tx" class="paste" placeholder="Paste today's MP Online transactions here"></textarea></div>
+          <div class="field wide"><label for="fino_tx">Fino transaction history (paste)</label><textarea id="fino_tx" class="paste" placeholder="Paste today's Fino transactions here"></textarea></div>
+          <div class="field wide"><label for="remarks">Notes / expenses / remarks</label><textarea id="remarks"></textarea></div>
+        </div>
+        <p id="correctionNote" class="notice hidden"></p>
+        <div class="sticky-actions">
+          <div class="actions"><button class="btn" id="submitEntry" type="button">Submit for approval</button><button class="btn secondary" id="cancelEdit" type="button">Cancel</button></div>
+          <p id="formMsg" class="muted" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" data-wpanel="mine"><div class="toolbar"><h2>My calendar</h2><div class="calnav"><button class="btn secondary" id="wcalPrev" type="button" aria-label="Previous month">‹</button><b id="wcalTitle" aria-live="polite"></b><button class="btn secondary" id="wcalNext" type="button" aria-label="Next month">›</button></div></div><div id="wcal"></div></section>
+    <section class="panel" data-wpanel="mine"><h2>My submissions</h2><div id="myEntries"></div></section>
+    <section class="panel" data-wpanel="lent"><h2>Money in / out</h2><p class="muted">Money that has to come back: shop gave to someone, or shop took from someone (owner or non-owner). When it is settled, tap the button on the record; the owner will confirm.</p><div id="wSummary"></div><div class="section">Add a record</div><div id="wForm"></div><div class="section">My records</div><div id="myGiven"></div></section>
+  </div>
+
+  <!-- ============ OWNER ============ -->
+  <div id="ownerView" class="hidden">
+    <div id="alerts"></div>
+    <nav class="bottombar" id="bottombar" aria-label="Main">
+      <div class="rail-brand" aria-hidden="true"><span class="mark"><svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="24" rx="3"/><path d="M11 4v24M15 11h8M15 16h8M15 21h5"/></svg></span><span>Family Business<small>Shop ledger</small></span></div>
+      <div class="rail-label" aria-hidden="true">General</div>
+      <button type="button" data-top="today"><b aria-hidden="true"><svg class="ic"><use href="#i-home"/></svg></b><span>Today</span><span class="badge hidden" id="bToday"></span></button>
+      <button type="button" data-top="shop"><b aria-hidden="true"><svg class="ic"><use href="#i-shop"/></svg></b><span>Business</span><span class="badge hidden" id="bPhoto"></span></button>
+      <button type="button" data-top="rent"><b aria-hidden="true"><svg class="ic"><use href="#i-rent"/></svg></b><span>Rent</span></button>
+      <button type="button" data-top="grow"><b aria-hidden="true"><svg class="ic"><use href="#i-grow"/></svg></b><span>Grow</span></button>
+      <button type="button" data-top="more"><b aria-hidden="true"><svg class="ic"><use href="#i-settings"/></svg></b><span>Settings</span></button>
+    </nav>
+    <nav class="bizswitch hidden" id="subBiz" aria-label="Business"></nav>
+    <nav class="otabs subnav hidden" id="subShop" aria-label="Business sections">
+      <button class="otab" type="button" data-otab="entries">Daily entries<span class="badge hidden" id="bPending"></span></button>
+      <button class="otab" type="button" data-otab="dash">Dashboard</button>
+      <button class="otab" type="button" data-otab="given">Money in / out<span class="badge hidden" id="bGiven"></span></button>
+      <button class="otab" type="button" data-otab="expenses">Expenses</button>
+      <button class="otab" type="button" data-otab="float">₹10k float</button>
+    </nav>
+    <nav class="otabs subnav hidden" id="subGrow" aria-label="Growth sections">
+      <button class="otab" type="button" data-otab="gnext">👉 Next</button>
+      <button class="otab" type="button" data-otab="gideas">💡 Ideas</button>
+      <button class="otab" type="button" data-otab="gplan">📅 Plan</button>
+    </nav>
+
+    <section class="panel hidden" data-opanel="home"><h2>🏠 Today</h2><div id="home"><p class="muted">Loading…</p></div></section>
+    <section class="panel hidden" data-opanel="tools"><h2>⚙ Settings</h2><div class="tools"><button class="btn secondary" type="button" data-tool="lang">🌐 English / हिंदी</button><button class="btn secondary" type="button" data-tool="peek">👁 Worker view</button><button class="btn secondary" type="button" data-tool="out">⎋ Sign out</button></div></section>
+    <section class="panel hidden" data-opanel="other"><p class="muted">Small business without daily data: a usual monthly profit, and the real figure for a month when you have it.</p><div id="other"><p class="muted">Loading…</p></div></section>
+    <section class="panel hidden" data-opanel="rent"><h2>🏘 Rent</h2><div id="rent"><p class="muted">Loading…</p></div></section>
+    <section class="panel hidden" data-opanel="plan"><div id="plan"><p class="muted">Loading…</p></div></section>
+    <section class="panel hidden" data-opanel="growth"><div id="growth"><p class="muted">Loading…</p></div></section>
+    <section class="panel hidden shophead" data-opanel="shophead"><div id="shophead"></div></section>
+
+    <section class="panel" data-opanel="dash"><h2>Dashboard</h2><div id="dash"><p class="muted">Loading…</p></div>
+      <details class="more"><summary>Downloads</summary><div class="actions"><button class="btn secondary" type="button" id="dlAi">Download all (JSON for AI)</button><button class="btn secondary" type="button" id="dlCsvE">Entries CSV</button><button class="btn secondary" type="button" id="dlCsvG">Money given CSV</button><button class="btn secondary" type="button" id="dlCsvX">Expenses CSV</button></div></details>
+      <details class="more"><summary>How it is calculated</summary><p class="muted">Shop total = ₹10,000 shop money + owner's money in the shop + profit not yet taken (minus money lent out, plus money borrowed, until they are settled). Day profit = closing − start of day − money that came in from the Money tab + money that went out. Start of day = previous closing − profit taken after that closing. Gross profit (month) = sum of day profits + expenses paid from shop money (they had already lowered the balances). Net profit = gross profit − all expenses.</p></details>
+    </section>
+    <section class="panel hidden" data-opanel="float"><h2>₹10,000 working money</h2><div id="float"><p class="muted">Loading…</p></div></section>
+
+    <section class="panel" data-opanel="expenses"><h2>Expenses</h2>
+      <div class="grid">
+        <div class="field"><label for="x_date">Date paid</label><input id="x_date" type="date"></div>
+        <div class="field"><label for="x_amount">Amount (₹)</label><input id="x_amount" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field"><label for="x_cat">Category</label><select id="x_cat"><option value="Rent">Rent</option><option value="Electricity">Electricity</option><option value="Internet / Phone">Internet / Phone</option><option value="Salary">Salary</option><option value="Supplies / Stationery">Supplies / Stationery</option><option value="Repairs">Repairs</option><option value="Tea / Food">Tea / Food</option><option value="Travel">Travel</option><option value="Other" selected>Other</option></select></div>
+        <div class="field"><label for="x_paid">Paid from</label><select id="x_paid"><option value="shop">Shop money (already in balances)</option><option value="owner">Owner's own pocket</option></select></div>
+        <div class="field wide"><label for="x_note">Note (optional)</label><input id="x_note" type="text" placeholder="Details"></div>
+      </div>
+      <div class="actions"><button class="btn" type="button" id="x_add">Add expense</button></div>
+      <p id="x_msg" class="muted" role="status" aria-live="polite"></p>
+      <div id="x_summary" class="notice"></div>
+      <div id="x_list" class="tablewrap"></div>
+    </section>
+
+    <section class="panel" data-opanel="entries"><div class="toolbar"><h2>Calendar</h2><div class="calnav"><button class="btn secondary" type="button" id="calPrev" aria-label="Previous month">‹</button><b id="calTitle" aria-live="polite"></b><button class="btn secondary" type="button" id="calNext" aria-label="Next month">›</button></div></div><div id="cal"></div></section>
+    <section class="panel" data-opanel="entries"><h2>Review</h2><div id="review"><p class="muted">Loading…</p></div></section>
+    <section class="panel" data-opanel="entries"><h2>All daily entries</h2>
+      <div class="tabs" role="group" aria-label="Filter entries"><button class="tab active" type="button" data-filter="all">All</button><button class="tab" type="button" data-filter="submitted">Pending review</button><button class="tab" type="button" data-filter="correction_required">Corrections</button><button class="tab" type="button" data-filter="approved">Approved</button></div>
+      <div id="ownerEntries"></div>
+    </section>
+
+    <section class="panel" data-opanel="given"><h2>Money in / out</h2><div id="gSummary"></div>
+      <details class="addbox"><summary class="btn">+ Add record</summary><div id="oForm"></div></details>
+      <div class="tabs" role="group" aria-label="Filter records"><button class="tab gtab active" type="button" data-gfilter="open">Loans open</button><button class="tab gtab" type="button" data-gfilter="owner">Owner money</button><button class="tab gtab" type="button" data-gfilter="all">All</button></div>
+      <div id="ownerGiven"></div>
+    </section>
+
+    <section class="panel" data-opanel="backup"><h2>Backup &amp; reset</h2>
+      <div class="section">Overall summary (all stored data)</div><div id="bk_summary"><p class="muted">Loading…</p></div>
+      <div class="section">1. Download a full backup</div><p class="muted">Saves every entry, money-given record, expense and history row, with the summary, in one JSON file. Keep it safe (e.g. Google Drive); you can also give it to an AI to analyse.</p>
+      <div class="actions"><button class="btn" type="button" id="bk_download">Download full backup</button></div>
+      <div class="danger-zone">
+        <div class="section">2. Delete old data (only after backup)</div><p class="muted">First saves a permanent summary of every deleted month (gross profit, expenses, net profit, profit taken), so <b>By month</b> on the Dashboard keeps all months. Then deletes daily entries and expenses up to the end of the chosen month, and loans already settled before that. The current month is never deleted, and open loans and the owner's money are always kept. This cannot be undone.</p>
+        <div class="grid"><div class="field"><label for="bk_date">Delete everything up to end of</label><input id="bk_date" type="month"></div><div class="field"><label for="bk_confirm">Type DELETE to confirm</label><input id="bk_confirm" type="text" autocomplete="off" placeholder="DELETE"></div></div>
+        <div class="actions"><button class="btn danger" type="button" id="bk_delete" disabled>Delete old data</button></div>
+        <p id="bk_msg" class="muted" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+</section>
+<div id="globalMsg" class="muted" role="status" aria-live="polite"></div>
+</main>
+
+<div id="sheet" class="sheet hidden"></div>
+
+<!-- Original engine, loaded read-only from the repository root -->
+<script src="../config.js?v=72"></script>
+<script src="../i18n.js?v=72"></script>
+<script src="src/enhancers/i18n-extra.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../app.js?v=72"></script>
+<!-- Presentation enhancers (no data access) -->
+<script src="src/enhancers/a11y.js"></script>
+<script src="src/enhancers/dialog.js"></script>
+<script src="src/enhancers/shell.js"></script>
+</body>
+</html>

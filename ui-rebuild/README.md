@@ -1,9 +1,9 @@
-# Family Business – new design (`ui-rebuild/`)
+# Family Business – new design (`ui-rebuild/`) – backup
 
-The new design is now the **main app at the usual address** (the root `index.html`). It runs the
-**same engine** (`app.js`, `i18n.js`, `config.js`, unchanged), so every workflow, rule, validation and profit
-calculation is the original code, on the same Supabase project. This folder holds the design system,
-accessibility helpers, docs and tests. The old design is kept at **`classic.html`** as a fallback.
+The **live app uses the original design** (root `index.html`). This folder holds the **new design**
+(shadcn-admin style), kept as a backup and preview at `/ui-rebuild/`. It runs the **same engine**
+(`../app.js`, `../i18n.js`, `../config.js`, unchanged), so every workflow, rule and profit calculation is
+the original code, on the same Supabase project and with the same logins.
 
 ![before/after – worker](docs/before-after-worker.png)
 
@@ -11,13 +11,12 @@ accessibility helpers, docs and tests. The old design is kept at **`classic.html
 
 | What | URL |
 |---|---|
-| App (new design) | `https://aidigitalfamily-maker.github.io/MPOnlineSite/` – same address as before |
-| Old design (fallback) | `https://aidigitalfamily-maker.github.io/MPOnlineSite/classic.html` |
-| On your computer | `npm run serve` in this folder, then open http://localhost:8080/ |
+| Live app (original design) | `https://aidigitalfamily-maker.github.io/MPOnlineSite/` |
+| New design (backup) | `https://aidigitalfamily-maker.github.io/MPOnlineSite/ui-rebuild/` |
+| On your computer | `npm run serve` in this folder, then open http://localhost:8080/ui-rebuild/ |
 
-The sign-in and data are the same as before. `ui-rebuild/` itself now just redirects to the main address.
-
-**To go back to the old design:** copy `classic.html` over `index.html` (they share the same engine and data).
+**To make the new design live again:** copy `index.html` from this folder to the root, then change its paths
+(`src/` → `ui-rebuild/src/`, and `../config.js`, `../i18n.js`, `../app.js` and `../icon…` → without `../`).
 
 ## What changed for users
 - **Design: shadcn-admin style** ([satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin), MIT), using its light theme colours (slate), Inter font, 10 px radius, white bordered cards with a light shadow, shadcn-style buttons, inputs, tabs, badges, tables and dialog, and a white sidebar on desktop.
@@ -28,9 +27,9 @@ The sign-in and data are the same as before. `ui-rebuild/` itself now just redir
 
 ## Folder layout
 ```
-../index.html            the live shell – keeps every ID / data-* hook the engine uses
-../classic.html          the original shell, unchanged, as a fallback
-index.html               redirect to the main address
+index.html               new-design page – keeps every ID / data-* hook the engine uses
+manifest.webmanifest     installable app, scope /ui-rebuild/
+sw.js                    same no-cache service worker as the original
 src/styles/              tokens · base · layout · components · screens
 src/enhancers/           i18n-extra · a11y · dialog · shell (no data access)
 src/assets/fonts/        Inter (Latin) + Hind (Devanagari) woff2, with licences
@@ -54,7 +53,7 @@ live database: the Supabase script is replaced by `tests/mock-supabase.js` with 
 |---|---|
 | DOM contract: 87 engine IDs, 8 kinds of `data-*` hooks, panel counts, filter tabs, paste boxes, script order | ✅ all present |
 | Hindi strings from `i18n.js` still matched | ✅ 74 kept; the 2 icon buttons are translated by `i18n-extra.js` |
-| Original files unchanged apart from `index.html`; `classic.html` byte-identical to the old `index.html` | ✅ |
+| Live `index.html` is the original again (byte-for-byte); `classic.html` an exact copy; no other original file changed | ✅ |
 | Browser checks (sign-in, worker entry and submit, correction, Money tab, every owner screen, approve / correction / filters, expenses, rent dialog, worker preview, Hindi) | ✅ 106 / 106 |
 | No console or page errors on any screen | ✅ |
 | Responsive: 360 / 768 / 1280 px, owner and worker, no sideways scroll, nav switches bar ↔ rail, no button under 34 px | ✅ |
@@ -73,6 +72,7 @@ live database: the Supabase script is replaced by `tests/mock-supabase.js` with 
 - If `app.js` changes its element IDs later, `npm run test:contract` lists what the shell needs.
 
 ## What changed outside this folder
-At the owner's request the new shell replaced the root `index.html`, and the old one was kept unchanged
-as `classic.html`. The root `README.md` was also updated on request. No other original file was modified, deleted or renamed. `npm run test:contract` checks
-this against commit `c6c5d22` (the last commit before the rebuild).
+The root `index.html` is the original again, byte-for-byte (it was briefly replaced by the new design on
+18 Dec 2026). `classic.html` is an exact copy of the original, and the root `README.md` was updated on request.
+No other original file was modified, deleted or renamed. `npm run test:contract` checks all of this against
+commit `c6c5d22`, the last commit before the rebuild.

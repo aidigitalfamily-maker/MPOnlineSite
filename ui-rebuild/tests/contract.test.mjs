@@ -1,7 +1,7 @@
 // Contract test (Node only, no dependencies).
-// 1. Every hook in the original shell (classic.html, the old index.html) that app.js / i18n.js uses must exist in the live index.html.
-// 2. Apart from index.html (now the new shell) and classic.html (the old shell kept as a fallback), every original file
-//    must still match the last commit before the rebuild (BASE), and nothing else new may exist outside ui-rebuild/.
+// 1. Every hook in the original index.html (the live app) that app.js / i18n.js uses must exist in ui-rebuild/index.html (new design).
+// 2. index.html and every other original file must match the last commit before the rebuild (BASE), apart from README.md
+//    (updated on request); classic.html must be an exact copy of the original; nothing else new may exist outside ui-rebuild/.
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,7 @@ const ui = path.resolve(here, '..');
 const root = path.resolve(ui, '..');
 const read = f => readFileSync(path.join(root, f), 'utf8');
 const BASE = 'c6c5d22';
-const orig = read('classic.html'), next = read('index.html'), app = read('app.js'), i18n = read('i18n.js');
+const orig = read('index.html'), next = read('ui-rebuild/index.html'), app = read('app.js'), i18n = read('i18n.js');
 let fail = 0; const ok = m => console.log('  ✓ ' + m), bad = m => { fail++; console.log('  ✗ ' + m); };
 
 console.log('DOM contract');
@@ -36,7 +36,7 @@ for (const a of ['data-opanel', 'data-wpanel']) {
 }
 const cls = (s, c) => (s.match(new RegExp(`class="[^"]*\\b${c}\\b`, 'g')) || []).length;
 for (const c of ['tab', 'gtab', 'paste']) cls(orig, c) === cls(next, c) ? ok(`.${c} elements: ${cls(next, c)}`) : bad(`.${c} count differs (${cls(orig, c)} → ${cls(next, c)})`);
-const scriptOrderOk = /"config\.js[\s\S]*"i18n\.js[\s\S]*supabase-js@2[\s\S]*"app\.js/.test(next);
+const scriptOrderOk = /\.\.\/config\.js[\s\S]*\.\.\/i18n\.js[\s\S]*supabase-js@2[\s\S]*\.\.\/app\.js/.test(next);
 scriptOrderOk ? ok('engine scripts load in order: config → i18n → supabase → app') : bad('script order wrong');
 
 // Static text must still match i18n keys so Hindi keeps working.
@@ -50,8 +50,9 @@ realLost.length ? bad('translated strings lost: ' + realLost.join(' | ')) : ok(`
 
 console.log('Original repository untouched (compared with ' + BASE + ')');
 const sh = c => execSync(c, { cwd: root }).toString();
-sh(`git show ${BASE}:index.html`) === orig ? ok('classic.html is byte-for-byte the original index.html') : bad('classic.html differs from the original index.html');
-const changed = sh(`git diff --name-only ${BASE} -- . ":(exclude)ui-rebuild"`).split('\n').filter(f => f && f !== 'index.html' && f !== 'classic.html' && f !== 'README.md'); // README updated on request (18 Dec 2026)
+sh(`git show ${BASE}:index.html`) === orig ? ok('index.html (live) is byte-for-byte the original') : bad('index.html differs from the original');
+read('classic.html') === orig ? ok('classic.html is an exact copy of the original') : bad('classic.html differs from the original');
+const changed = sh(`git diff --name-only ${BASE} -- . ":(exclude)ui-rebuild"`).split('\n').filter(f => f && f !== 'classic.html' && f !== 'README.md'); // README updated on request (18 Dec 2026)
 changed.length ? bad('original files changed: ' + changed.join(', ')) : ok('every other original file matches ' + BASE);
 const untracked = sh('git ls-files --others --exclude-standard').split('\n').filter(f => f && !f.startsWith('ui-rebuild/') && f !== 'classic.html');
 untracked.length ? bad('unexpected new files outside ui-rebuild/: ' + untracked.join(', ')) : ok('no unexpected new files outside ui-rebuild/');

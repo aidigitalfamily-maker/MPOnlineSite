@@ -58,3 +58,6 @@ Owner: ☑ Today and Needs you ☑ business switch ☑ shop strip ☑ calendar a
 
 ## 7. Go-live (18 Dec 2026)
 At the owner's request the new shell became the root `index.html`, so the app keeps its usual address. The old shell was kept unchanged as `classic.html`. It uses the root `manifest.webmanifest` and `sw.js`, as before.
+
+## 8. Back to backup (18 Dec 2026, evening)
+At the owner's request the original `index.html` is live again, and the new design is served from `/ui-rebuild/` as a backup (its own `manifest.webmanifest` and `sw.js` are restored).

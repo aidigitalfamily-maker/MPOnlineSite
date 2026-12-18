@@ -2,8 +2,8 @@
 
 A mobile-friendly web app for the shop's daily accounts. The worker enters each day's SBI, MP Online, Fino and Cash balances and pastes the transaction histories. The owner reviews and approves the entries and follows profit, the ₹10,000 float, owner money, loans, expenses, rent, small businesses and a growth plan.
 
-**Live app:** https://aidigitalfamily-maker.github.io/MPOnlineSite/
-**Old design (backup):** https://aidigitalfamily-maker.github.io/MPOnlineSite/classic.html
+**Live app (original design):** https://aidigitalfamily-maker.github.io/MPOnlineSite/
+**New design (backup / preview):** https://aidigitalfamily-maker.github.io/MPOnlineSite/ui-rebuild/
 
 ## Free deployment stack
 - **GitHub Pages:** static website hosting (free).
@@ -14,27 +14,27 @@ A mobile-friendly web app for the shop's daily accounts. The worker enters each 
 Free tiers have quotas and their terms can change. Supabase Free projects may pause after a period of inactivity, so check the current plan terms before relying on it for business-critical records, and keep regular backups (Settings → Backup & reset in the app).
 
 ## Design (UI)
-Since 18 Dec 2026 the app uses a new design in the style of [shadcn-admin](https://github.com/satnaing/shadcn-admin) (MIT):
+The live app uses the **original design** (`index.html`). A **new design** in the style of [shadcn-admin](https://github.com/satnaing/shadcn-admin) (MIT) is kept as a backup at `/ui-rebuild/`. It was live from 18 Dec 2026 and moved back to backup the same evening. The new design has:
 - slate colours, the Inter font, white cards with thin borders, and shadcn-style buttons, inputs, tabs, badges, tables and dialog
 - **owner:** a sidebar on computers and a bottom menu on phones; **worker:** three tabs (Today's entry, My entries, Money)
 - English / Hindi switch (Hindi uses the Hind font), kept from before
 - accessibility: keyboard use on every screen, screen-reader labels and announcements, the rent pop-up closes with Esc, visible focus, large tap targets on phones
 
-Only the look changed. All calculations and rules are still in the original `app.js`, unchanged. Design details, documentation and tests are in [`ui-rebuild/`](ui-rebuild/README.md).
+Both designs run the same `app.js` and use the same data and logins; only the look differs. Design details, documentation and tests are in [`ui-rebuild/`](ui-rebuild/README.md).
 
-**To go back to the old design:** copy `classic.html` over `index.html`. Both use the same `app.js` and the same data.
+**To make the new design live again:** copy `ui-rebuild/index.html` to the root `index.html`, then change its paths: `src/` → `ui-rebuild/src/`, and `../config.js`, `../i18n.js`, `../app.js` and `../icon…` → without `../`. You can also just ask Claude to switch it.
 
 ## Project structure
 | File / folder | What it is |
 |---|---|
-| `index.html` | The app page (new design). Styles and helpers come from `ui-rebuild/src/` |
-| `classic.html` | The old page, unchanged, kept as a backup |
+| `index.html` | The live app page (original design) |
+| `classic.html` | An exact copy of the original page (kept so old links keep working) |
 | `app.js` | All app logic: sign-in, entries, approvals, profit, money tab, rent, growth, backup |
 | `i18n.js` | English → Hindi translations |
 | `config.js` | Supabase URL and public key, plus shop rules (float, rates, required monthly costs, shop profile for AI prompts) |
 | `sw.js`, `manifest.webmanifest`, icons | Let the site be installed as a phone app |
 | `schema*.sql` | Database setup and updates (see below) |
-| `ui-rebuild/` | Design system (CSS), accessibility helpers, fonts, docs and automated tests |
+| `ui-rebuild/` | New design (backup) at `/ui-rebuild/`: its page, design system (CSS), accessibility helpers, fonts, docs and automated tests |
 
 ## 1. Create the Supabase project
 1. Create a free project at https://supabase.com/.
@@ -67,7 +67,7 @@ The anon key is meant to be public in a browser app; Row Level Security restrict
 17. `import_history.sql` – one-time import of the old Google Sheet data (29 Oct – 28 Nov 2026)
 
 ## 2. Deploy free on GitHub Pages
-1. Upload the whole repository to GitHub, including the `ui-rebuild/` folder (the main page needs its styles and fonts). Never commit any secret apart from the public anon key, which is designed to be public.
+1. Upload the whole repository to GitHub. The `ui-rebuild/` folder is needed only for the new-design backup. Never commit any secret apart from the public anon key, which is designed to be public.
 2. In the repository, open **Settings → Pages**.
 3. Choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
 4. Wait for GitHub Pages to publish. The URL looks like `https://YOUR-USERNAME.github.io/REPOSITORY/`.
@@ -89,17 +89,18 @@ The anon key is meant to be public in a browser app; Row Level Security restrict
 - `entry_history` records every status change.
 
 ## 4. Development and tests
-The automated tests run the real `app.js` against sample data in Chrome. They never touch the live database.
+The automated tests run the real `app.js` with the new design (`/ui-rebuild/`) against sample data in Chrome. They never touch the live database. They also check that the live `index.html` is still the original.
 ```bash
 cd ui-rebuild
 npm install          # test tools only (Playwright, axe-core)
-npm run serve        # open http://localhost:8080/
+npm run serve        # original: http://localhost:8080/   new design: http://localhost:8080/ui-rebuild/
 npm test             # contract check + browser checks + accessibility scan
 ```
 Last result (18 Dec 2026): every element `app.js` needs is present on the page, 106 of 106 browser checks passed at phone, tablet and desktop sizes, and the accessibility scan (WCAG 2.1 AA) found no problems. See `ui-rebuild/README.md` for the full report and `ui-rebuild/docs/` for the architecture, screen, API and component documentation.
 
 ## Changelog
-- **18 Dec 2026:** New design (shadcn-admin style) at the same address. The old page is kept as `classic.html`. Documentation and automated tests added in `ui-rebuild/`. `app.js` is unchanged.
+- **18 Dec 2026 (evening):** Original design made live again at the main address. The new design is kept as a backup at `/ui-rebuild/`.
+- **18 Dec 2026:** New design (shadcn-admin style) built and made live at the main address. The old page was kept as `classic.html`. Documentation and automated tests added in `ui-rebuild/`. `app.js` unchanged.
 - **Earlier:** see the git history (Money tab, rent, growth, 3-year plan, AI checks, backup & reset, off days, and more).
 
 ## Important notes for live use
@@ -108,4 +109,4 @@ Last result (18 Dec 2026): every element `app.js` needs is present on the page, 
 - Transaction histories are stored as pasted text; they are not parsed into individual transfers.
 - Test the worker and owner accounts separately. Check that the worker cannot see other workers' entries or edit approved entries.
 - Download a backup regularly (Settings → Backup & reset). Free plans do not offer unlimited storage or guaranteed uptime.
-- The app needs internet access to sign in and save. It shows a notice when the phone is offline; offline entry and sync are not included.
+- The app needs internet access to sign in and save; offline entry and sync are not included.

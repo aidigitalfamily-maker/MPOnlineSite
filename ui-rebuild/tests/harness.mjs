@@ -18,7 +18,7 @@ export async function start() {
   await new Promise(r => setTimeout(r, 700));
   const exe = process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(p => { try { readFileSync(p); return true; } catch { return false; } });
   const browser = await chromium.launch(exe ? { executablePath: exe } : {});
-  const base = `http://127.0.0.1:${port}/`; // the live app is the root index.html
+  const base = `http://127.0.0.1:${port}/ui-rebuild/`; // new design (backup); the live app is the original root index.html
   return { base, browser, stop: async () => { await browser.close(); srv.kill(); } };
 }
 
