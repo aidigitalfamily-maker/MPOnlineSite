@@ -1,0 +1,194 @@
+/* Screen-specific styling. */
+
+/* ---------- Setup / Sign in ---------- */
+.gate{max-width:440px;margin:6vh auto 0;padding:var(--s8) var(--s6)}
+.gate>h2{border:0!important;padding:0!important;font-size:var(--fs-2xl);margin-bottom:var(--s5)!important}
+.gate-mark{width:52px;height:52px;border-radius:14px;background:var(--marigold);display:grid;place-items:center;margin-bottom:var(--s4)}
+.gate-mark svg{width:32px;height:32px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gate .btn{width:100%}
+.gate .grid{grid-template-columns:1fr}
+.gate .actions{margin-top:var(--s2)}
+
+/* ---------- Worker: daily entry ---------- */
+.entryform .grid.bal{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:760px){.entryform .grid.bal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.entryform .grid.bal .wide{grid-column:1/-1}
+/* The memorable moment: the day's total, closed like a ledger with a double rule. */
+.ledger-total{margin-top:var(--s2);padding:var(--s4) var(--s4) var(--s3);border:1px solid var(--rule);border-radius:var(--r-card);background:#fbfcfe}
+.ledger-total label{color:var(--text-2);font-weight:500}
+.ledger-total .totals{display:block;width:fit-content;font-size:var(--fs-3xl);border-bottom:4px double var(--ink);padding:0 var(--s1) 2px;margin-top:var(--s1)}
+.ledger-total #todayChange{margin-top:var(--s2)}
+#todayChange b{font-size:inherit}
+#startInfo{background:#f8fafd;border:1px solid var(--rule);border-left:4px solid var(--ink);margin-top:var(--s4)}
+#startInfo table{margin-bottom:var(--s2)}
+#startInfo td,#startInfo th{padding:6px var(--s2)}
+.sticky-actions{position:sticky;bottom:0;background:linear-gradient(transparent,var(--paper) 30%);padding:var(--s4) 0 calc(var(--s2) + env(safe-area-inset-bottom));margin-bottom:calc(-1 * var(--s2));z-index:2}
+.sticky-actions .actions{margin-top:0}
+.sticky-actions .btn:first-child{flex:1;max-width:340px}
+.sticky-actions #formMsg{margin:var(--s2) 0 0;font-weight:500;color:var(--text)}
+#todayDone h2{color:var(--in)}
+#todayDone>.btn{margin-top:var(--s3)}
+
+/* Worker: open loans, month score */
+.wloans{background:#fff7f5;border-color:#f5c9c2}
+.wloans.late{background:var(--out-soft);border-color:#ef9f95}
+.wloan{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid #f3d3ce}
+.wloan>div{flex:1;min-width:0}
+.wloan small{display:block;color:#7a4a44}
+.wloan.late small{color:var(--out);font-weight:600}
+.wloan .btn{white-space:nowrap}
+.backday{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:flex-end}
+.backday small{width:100%;text-align:right;color:var(--text-2)}
+.backday .btn{min-height:40px;padding:0 var(--s3)}
+#wScore:empty{display:none}
+.target{background:var(--owner-soft);border:1px solid var(--owner-line);border-radius:var(--r-card);padding:var(--s3) var(--s4)}
+.target b{color:var(--ink)}
+.bestday{margin-top:var(--s3);background:var(--marigold-soft);border:1px solid #f2d79c;border-radius:var(--r-card);padding:var(--s3) var(--s4)}
+
+/* ---------- Calendar ---------- */
+.calnav{display:flex;align-items:center;gap:var(--s2)}
+.calnav b{min-width:9.5em;text-align:center;color:var(--ink)}
+.calnav .btn{width:40px;min-height:40px;padding:0;font-size:var(--fs-xl)}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calgrid .dow{font-size:var(--fs-xs);color:var(--text-2);text-align:center;font-weight:600;padding:2px 0 4px}
+.cday{position:relative;border-radius:var(--r-ctl);min-height:52px;padding:4px 2px;font-size:var(--fs-xs);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1px solid transparent;background:#f3f5f9;color:#5f687b;line-height:1.2;text-align:center}
+.cday b{font-size:var(--fs-md);font-weight:600}
+.cday small{font-size:10.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cday.ok{background:var(--in-soft);color:var(--in);cursor:pointer}
+.cday.pend{background:var(--wait-soft);color:var(--wait);cursor:pointer}
+.cday.corr{background:var(--fix-soft);color:var(--fix);cursor:pointer}
+.cday.miss{background:var(--out-soft);color:var(--out)}
+.cday.off{background:#eceef3;color:#596274}
+.cday.wait{background:var(--paper);border:1px dashed #a9b4c8;color:var(--text-2)}
+.cday.empty{background:none}
+.cday.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.cday[data-id]:hover,.cday[data-off]:hover{filter:brightness(.96)}
+.cday.nohist::after{content:'';position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--out)}
+.calleg{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin-top:var(--s3);font-size:var(--fs-xs);color:var(--text-2)}
+.calleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){.cday{min-height:46px}.cday small{font-size:9.5px}}
+
+/* ---------- Owner: Today ---------- */
+.gcard{border:1px solid var(--rule);border-radius:var(--r-card);padding:var(--s4);margin-bottom:var(--s3);background:var(--paper)}
+.gcard.gbad{background:var(--out-soft);border-color:var(--out-line)}
+.pstat{border-left-width:4px}
+.pstat.good{background:var(--in-soft);border-color:var(--in-line);border-left-color:var(--in)}
+.pstat.mid{background:var(--wait-soft);border-color:var(--wait-line);border-left-color:#d89a2a}
+.pstat.bad{background:var(--out-soft);border-color:var(--out-line);border-left-color:var(--out)}
+.pstat .toolbar b{font-size:var(--fs-lg);color:var(--ink)}
+.kmonth{font-size:var(--fs-xs);font-weight:600;color:var(--text-2)}
+.pstat .kmonth{margin-bottom:var(--s1)}
+.kpis{display:flex;flex-direction:column;gap:var(--s2);margin-bottom:var(--s2)}
+.kpi{display:flex;align-items:center;gap:var(--s3);border:1px solid var(--rule);border-radius:var(--r-card);padding:var(--s3) var(--s4);background:var(--paper);cursor:pointer;min-height:60px;transition:border-color .15s var(--ease)}
+.kpi:hover,.kbox:hover,.biz:hover{border-color:#a9b8da}
+.kpi>div:first-child{flex:1;min-width:0}
+.kpi b{font-size:var(--fs-md)}
+.kpi small{display:block;color:var(--text-2);font-size:var(--fs-xs);margin-top:2px}
+.kpi .kv{font-weight:700;font-size:var(--fs-lg);text-align:right;white-space:nowrap;color:var(--ink)}
+.kv.up{color:var(--in)!important}.kv.down{color:var(--out)!important}
+.kpi .chev{color:#9aa4b5;font-size:22px}
+.kbox2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--s2);margin-bottom:var(--s2)}
+.kbox{border:1px solid var(--rule);border-radius:var(--r-card);padding:var(--s3) var(--s4);background:var(--paper);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.kbox b{font-size:var(--fs-md)}
+.kbox small{color:var(--text-2);font-size:var(--fs-xs)}
+.kbox .kv{font-weight:700;font-size:var(--fs-2xl);margin-top:2px;color:var(--ink)}
+.bizcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s2);margin-top:var(--s3)}
+.biz{border:1px solid var(--rule);border-radius:var(--r-card);padding:var(--s3) var(--s4);background:var(--paper);cursor:pointer}
+.biz .totals{font-size:var(--fs-xl)}
+/* Needs-you list */
+.tgroup{border:1px solid var(--rule);border-radius:var(--r-card);padding:var(--s1) var(--s4);margin-bottom:var(--s3);background:var(--paper)}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s3) 0 var(--s1);flex-wrap:wrap}
+.thead b{color:var(--ink)}
+.thead .btn{min-height:38px;font-size:var(--fs-sm)}
+.tcount{background:var(--desk);border-radius:var(--r-pill);padding:1px 8px;font-size:var(--fs-xs);margin-left:4px;color:var(--text-2);font-weight:600}
+.todo{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--ruled)}
+.tgroup .todo:last-child{border-bottom:0}
+.todo .ic{font-size:18px;width:26px;text-align:center;flex:none;stroke:none;height:auto}
+.todo .tx{flex:1;min-width:0;font-size:var(--fs-md)}
+.todo .tx small{display:block;color:var(--text-2);font-size:var(--fs-xs)}
+.todo .btn{min-height:38px;padding:0 var(--s3)}
+.todo.bad .tx{color:#7a1a12}
+.soon{opacity:.9}
+.soon .todo{padding:var(--s2) 0}
+.soon .tx{font-size:var(--fs-sm)!important}
+.alldone{text-align:center;padding:var(--s5);color:var(--in);font-weight:600;background:var(--in-soft);border-radius:var(--r-card)}
+
+/* Shop strip at the top of every Business sub-tab */
+.panel.shophead{padding:0;background:transparent;border:0;margin-bottom:var(--s3)}
+.panel.shophead .nums{margin-top:0}
+
+/* ---------- Owner: review, dashboard, float ---------- */
+#review>.toolbar b{color:var(--ink)}
+#rvPick{width:auto;min-height:40px;padding:6px 10px}
+.split{border:1px solid var(--rule);border-radius:var(--r-card);padding:var(--s4);background:#fbfcfe}
+.split>.totals{font-size:var(--fs-3xl);display:inline-block;border-bottom:4px double var(--ink);padding-bottom:2px}
+.splitrow{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s3)}
+.splitrow>div{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-ctl);padding:var(--s2) var(--s3);display:flex;flex-direction:column;min-width:0}
+.splitrow b{font-size:var(--fs-lg);color:var(--ink)}
+.splitrow .sowner{background:var(--owner-soft);border-color:var(--owner-line)}
+.splitrow .sprofit{background:var(--in-soft);border-color:var(--in-line)}
+.splitrow .sprofit b{color:var(--in)}
+.rvbox{margin-top:var(--s5);border:1px solid var(--plan-line);background:var(--plan-soft);border-radius:var(--r-card);padding:var(--s4)}
+.rvbox>b:first-child{color:var(--plan);font-size:var(--fs-md)}
+#rvAiTxt{min-height:64px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+#mpText{min-height:84px}
+.fstat{border-radius:var(--r-card);padding:var(--s4);border:1px solid;border-left-width:4px}
+.fstat.good{background:var(--in-soft);border-color:var(--in-line);border-left-color:var(--in);color:#0b4f33}
+.fstat.bad{background:var(--out-soft);border-color:var(--out-line);border-left-color:var(--out);color:#7a1a12}
+.fstat .totals{font-size:var(--fs-2xl);color:inherit}
+
+/* Profit taken box after a closing */
+.mboxes{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+@media (max-width:640px){.mboxes{grid-template-columns:1fr}}
+.mbox{border:1px solid;border-radius:var(--r-card);padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+.mbox .actions{margin-top:2px}
+.mtake{background:var(--in-soft);border-color:var(--in-line)}
+.madd{background:var(--owner-soft);border-color:var(--owner-line)}
+
+/* ---------- Rent ---------- */
+.rpaid{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s3)}
+.rp{min-height:38px;border:1px solid var(--out-line);background:var(--out-soft);color:#7a1a12;border-radius:var(--r-ctl);padding:0 var(--s3);font-size:var(--fs-sm);font-weight:600}
+.rp.on{border-color:var(--in-line);background:var(--in-soft);color:var(--in)}
+.rp.pend{border-color:var(--rule-2);background:var(--desk);color:var(--text-2)}
+
+/* ---------- Growth & plan ---------- */
+.grow2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s2)}
+.grow2 .totals{font-size:var(--fs-xl)}
+.idea{display:flex;justify-content:space-between;gap:var(--s3);align-items:center;flex-wrap:wrap;border:1px solid var(--rule);border-radius:var(--r-ctl);padding:var(--s3);margin-top:var(--s2);background:var(--paper)}
+.ideaact{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ideaact .btn{min-height:38px;padding:0 var(--s3)}
+.vrow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px}
+.vbtn{min-height:34px;min-width:40px;border:1px solid var(--rule-2);background:var(--paper);border-radius:var(--r-pill);padding:0 10px;font-size:var(--fs-md)}
+.vbtn.on{background:var(--primary-soft);border-color:var(--primary)}
+.pdraft{background:var(--plan-soft);border-color:var(--plan-line)}
+.gnext{background:var(--owner-soft);border-color:var(--owner-line)}
+.dtext{white-space:pre-line;margin-top:6px;line-height:1.55}
+pre.gans{white-space:pre-wrap;font-family:inherit;font-size:var(--fs-sm);background:var(--paper)}
+#gAns{min-height:96px}
+.funnel{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:var(--s3)}
+.funnel>div{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-ctl);padding:6px;text-align:center;display:flex;flex-direction:column}
+.funnel b{font-size:var(--fs-lg);color:var(--ink)}
+.funnel span{font-size:11px;color:var(--text-2)}
+@media (max-width:600px){.funnel{grid-template-columns:repeat(3,1fr)}.grow2{grid-template-columns:1fr}}
+.task{display:flex;gap:var(--s2);align-items:flex-start;padding:var(--s2) 0;border-bottom:1px solid var(--ruled);font-size:var(--fs-sm);flex-wrap:wrap}
+.task>span:nth-child(2){flex:1}
+.task.done>span:nth-child(2){text-decoration:line-through;color:#9aa4b5}
+.task.over>span:nth-child(2){color:var(--out);font-weight:600}
+.task input[type=checkbox],.todo input[type=checkbox]{width:20px;height:20px;accent-color:var(--in)}
+.itasks{width:100%;margin-top:6px}
+.asset summary{padding:6px 0}
+.gsel{max-width:100%;width:auto}
+
+/* ---------- Settings & backup ---------- */
+.tools{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.danger-zone{margin-top:var(--s6);padding:var(--s4);border:1px solid var(--out-line);border-radius:var(--r-card);background:#fffafa}
+.danger-zone .section{margin-top:0;color:var(--out)}
+.danger-zone .section::after{background:var(--out-line)}
+#globalMsg:empty{display:none}
+
+/* Desktop: two-column dashboard tiles get breathing room */
+@media (min-width:900px){
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .nums{gap:var(--s3)}
+}

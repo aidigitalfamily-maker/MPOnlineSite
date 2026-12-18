@@ -1,0 +1,41 @@
+/* Base: reset, type, utilities the engine relies on. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;font-family:var(--font);font-size:var(--fs-md);line-height:var(--lh);color:var(--text);background:var(--desk);
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;min-height:100vh;min-height:100dvh}
+html[lang=hi] body{line-height:1.6}
+h1,h2,h3{color:var(--ink);line-height:1.25;margin:0}
+h2{font-size:var(--fs-lg);font-weight:700;margin:0 0 var(--s4)}
+p{margin:0 0 var(--s3)}
+b,strong{font-weight:600}
+a{color:var(--primary)}
+img{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus{outline:none}
+:focus-visible{box-shadow:var(--focus);border-radius:var(--r-ctl)}
+::selection{background:#cfdbff}
+
+/* Engine utilities (behaviour classes – keep names) */
+.hidden{display:none!important}
+.muted{color:var(--text-2);font-size:var(--fs-sm)}
+.error{color:var(--out);font-size:var(--fs-sm);font-weight:500}
+.success{color:var(--in);font-size:var(--fs-sm);font-weight:500}
+.up{color:var(--in)}
+.down{color:var(--out)}
+.wide{grid-column:1/-1}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Messages the engine writes into <p class="muted"> after actions */
+p.muted:empty{display:none}
+
+/* Disclosure */
+details>summary{cursor:pointer;font-weight:600;color:var(--ink);margin:var(--s3) 0;min-height:var(--tap);display:flex;align-items:center;gap:var(--s2);list-style:none;border-radius:var(--r-ctl)}
+details>summary::-webkit-details-marker{display:none}
+details:not(.addbox)>summary::before{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s var(--ease);margin:0 4px 0 2px;flex:none}
+details[open]:not(.addbox)>summary::before{transform:rotate(45deg)}
+
+pre.hist{white-space:pre-wrap;word-break:break-word;max-height:280px;overflow:auto;background:#f7f9fc;border:1px solid var(--rule);border-radius:var(--r-ctl);padding:var(--s3);font-size:var(--fs-xs);line-height:1.55;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
