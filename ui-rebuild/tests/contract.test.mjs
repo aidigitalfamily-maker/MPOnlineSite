@@ -51,7 +51,7 @@ realLost.length ? bad('translated strings lost: ' + realLost.join(' | ')) : ok(`
 console.log('Original repository untouched (compared with ' + BASE + ')');
 const sh = c => execSync(c, { cwd: root }).toString();
 sh(`git show ${BASE}:index.html`) === orig ? ok('classic.html is byte-for-byte the original index.html') : bad('classic.html differs from the original index.html');
-const changed = sh(`git diff --name-only ${BASE} -- . ":(exclude)ui-rebuild"`).split('\n').filter(f => f && f !== 'index.html' && f !== 'classic.html');
+const changed = sh(`git diff --name-only ${BASE} -- . ":(exclude)ui-rebuild"`).split('\n').filter(f => f && f !== 'index.html' && f !== 'classic.html' && f !== 'README.md'); // README updated on request (18 Dec 2026)
 changed.length ? bad('original files changed: ' + changed.join(', ')) : ok('every other original file matches ' + BASE);
 const untracked = sh('git ls-files --others --exclude-standard').split('\n').filter(f => f && !f.startsWith('ui-rebuild/') && f !== 'classic.html');
 untracked.length ? bad('unexpected new files outside ui-rebuild/: ' + untracked.join(', ')) : ok('no unexpected new files outside ui-rebuild/');

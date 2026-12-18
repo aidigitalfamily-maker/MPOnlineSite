@@ -33,7 +33,7 @@ The sign-in and data are the same as before. `ui-rebuild/` itself now just redir
 index.html               redirect to the main address
 src/styles/              tokens · base · layout · components · screens
 src/enhancers/           i18n-extra · a11y · dialog · shell (no data access)
-src/assets/fonts/        Hind woff2 (Latin + Devanagari) + licence
+src/assets/fonts/        Inter (Latin) + Hind (Devanagari) woff2, with licences
 tests/                   contract test, browser tests, mock Supabase, fixtures
 docs/                    architecture, UI analysis, API, components, plan
 ```
@@ -74,5 +74,5 @@ live database: the Supabase script is replaced by `tests/mock-supabase.js` with 
 
 ## What changed outside this folder
 At the owner's request the new shell replaced the root `index.html`, and the old one was kept unchanged
-as `classic.html`. No other original file was modified, deleted or renamed. `npm run test:contract` checks
+as `classic.html`. The root `README.md` was also updated on request. No other original file was modified, deleted or renamed. `npm run test:contract` checks
 this against commit `c6c5d22` (the last commit before the rebuild).

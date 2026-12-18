@@ -1,62 +1,111 @@
-# Daily Shop Ledger (free-tier deployment)
+# Family Business – Daily Shop Ledger
 
-A mobile-friendly daily balance and approval website based on the sheet screenshots. It captures SBI, MP Online, Fino and Cash balances, calculates the total, stores transaction notes, and supports owner review / correction / approval.
+A mobile-friendly web app for the shop's daily accounts. The worker enters each day's SBI, MP Online, Fino and Cash balances and pastes the transaction histories. The owner reviews and approves the entries and follows profit, the ₹10,000 float, owner money, loans, expenses, rent, small businesses and a growth plan.
+
+**Live app:** https://aidigitalfamily-maker.github.io/MPOnlineSite/
+**Old design (backup):** https://aidigitalfamily-maker.github.io/MPOnlineSite/classic.html
 
 ## Free deployment stack
-- GitHub Pages: static website hosting (free).
-- Supabase Free: authentication and database (free within current plan limits).
-- No custom domain required; use the free `*.github.io` address.
+- **GitHub Pages:** static website hosting (free).
+- **Supabase Free:** sign-in and database (free within current plan limits).
+- No custom domain is needed; the app uses the free `*.github.io` address.
+- No build step: plain HTML, CSS and JavaScript.
 
-Free tiers have quotas and can change. Supabase Free projects may pause after inactivity; check the current plan terms before relying on it for business-critical records. Keep periodic exports/backups of your data.
+Free tiers have quotas and their terms can change. Supabase Free projects may pause after a period of inactivity, so check the current plan terms before relying on it for business-critical records, and keep regular backups (Settings → Backup & reset in the app).
 
-## 1. Create Supabase project
+## Design (UI)
+Since 18 Dec 2026 the app uses a new design in the style of [shadcn-admin](https://github.com/satnaing/shadcn-admin) (MIT):
+- slate colours, the Inter font, white cards with thin borders, and shadcn-style buttons, inputs, tabs, badges, tables and dialog
+- **owner:** a sidebar on computers and a bottom menu on phones; **worker:** three tabs (Today's entry, My entries, Money)
+- English / Hindi switch (Hindi uses the Hind font), kept from before
+- accessibility: keyboard use on every screen, screen-reader labels and announcements, the rent pop-up closes with Esc, visible focus, large tap targets on phones
+
+Only the look changed. All calculations and rules are still in the original `app.js`, unchanged. Design details, documentation and tests are in [`ui-rebuild/`](ui-rebuild/README.md).
+
+**To go back to the old design:** copy `classic.html` over `index.html`. Both use the same `app.js` and the same data.
+
+## Project structure
+| File / folder | What it is |
+|---|---|
+| `index.html` | The app page (new design). Styles and helpers come from `ui-rebuild/src/` |
+| `classic.html` | The old page, unchanged, kept as a backup |
+| `app.js` | All app logic: sign-in, entries, approvals, profit, money tab, rent, growth, backup |
+| `i18n.js` | English → Hindi translations |
+| `config.js` | Supabase URL and public key, plus shop rules (float, rates, required monthly costs, shop profile for AI prompts) |
+| `sw.js`, `manifest.webmanifest`, icons | Let the site be installed as a phone app |
+| `schema*.sql` | Database setup and updates (see below) |
+| `ui-rebuild/` | Design system (CSS), accessibility helpers, fonts, docs and automated tests |
+
+## 1. Create the Supabase project
 1. Create a free project at https://supabase.com/.
 2. In **SQL Editor**, paste and run all of `schema.sql`.
-3. In **Project Settings → API**, copy the Project URL and `anon` / publishable key.
+3. In **Project Settings → API**, copy the Project URL and the `anon` / publishable key.
 4. Put those values in `config.js` as `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
 5. In **Authentication → Providers → Email**, keep email/password enabled. Turn off public sign-ups after creating the accounts you need.
-6. Create your owner and worker users in **Authentication → Users → Add user**.
-7. In **Table Editor → profiles**, add one row for each user. Set `id` to the matching Auth user UUID, `display_name` to their name, and `role` to `owner` for you or `worker` for staff. Do not share the owner login.
+6. Create the owner and worker users in **Authentication → Users → Add user**.
+7. In **Table Editor → profiles**, add one row per user. Set `id` to the matching Auth user UUID, `display_name` to their name, and `role` to `owner` for you or `worker` for staff. Do not share the owner login.
 
-The anon key is intended to be public in a browser app; database access is restricted by Row Level Security. Never put a Supabase `service_role` key in this website.
+The anon key is meant to be public in a browser app; Row Level Security restricts database access. Never put a Supabase `service_role` key in this website.
 
-### Database scripts (run in this order in Supabase > SQL Editor)
+### Database scripts (run in this order in Supabase → SQL Editor)
 1. `schema.sql` – base tables, roles, approval flow
 2. `schema_given.sql` – money given out (given → returned → all done)
 3. `schema_v2.sql` – profit taken field
 4. `schema_v3.sql` – owner expenses (monthly)
-5. `schema_v4.sql` – owner delete (per record and backup & reset)
+5. `schema_v4.sql` – owner delete (per record, and backup & reset)
 6. `schema_v5.sql` – one entry per worker per date
 7. `schema_v6.sql` – owner money added/removed (not profit)
-8. `schema_v7.sql` – Money tab: given / taken, owner / non-owner (moves old owner money records into it)
-9. `schema_v8.sql` – worker can see owner money records (Money in / out today)
+8. `schema_v7.sql` – Money tab: given / taken, owner / non-owner (moves old owner-money records into it)
+9. `schema_v8.sql` – worker can see owner-money records (Money in / out today)
 10. `schema_v9.sql` – permanent monthly summaries kept by Backup & reset
 11. `schema_v10.sql` – daily AI result, missed customer requests, month plan
 12. `schema_v11.sql` – Growth tab storage (goal, places, ideas, AI growth checks)
-13. `schema_v12.sql` – off days (marked by owner in the calendar, visible to worker); marks 2-3 Dec 2026
+13. `schema_v12.sql` – off days (marked by the owner in the calendar, visible to the worker); marks 2–3 Dec 2026
 14. `schema_v13.sql` – private storage for rent payment screenshots
-15. `schema_v14.sql` – worker sees all shop loans (also ones the owner logged) and can mark them returned
-16. `schema_v15.sql` – worker's day profit includes shop-money expenses (daily totals only; he still can't see expenses)
-15. `import_history.sql` – one-time import of the old Google Sheet data (29 Oct – 28 Nov 2026)
+15. `schema_v14.sql` – worker sees all shop loans (including ones the owner logged) and can mark them returned
+16. `schema_v15.sql` – worker's day profit includes shop-money expenses (daily totals only; the worker still can't see expenses)
+17. `import_history.sql` – one-time import of the old Google Sheet data (29 Oct – 28 Nov 2026)
 
 ## 2. Deploy free on GitHub Pages
-1. Create a GitHub repository, e.g. `daily-shop-ledger`.
-2. Upload `index.html`, `app.js`, and `config.js` (do not upload secrets other than the public anon key; it is designed to be public). Keep `schema.sql` and this README for your records.
-3. In the repository, open **Settings → Pages**.
-4. Choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
-5. Wait for GitHub Pages to publish. Your URL will look like `https://YOUR-USERNAME.github.io/daily-shop-ledger/`.
+1. Upload the whole repository to GitHub, including the `ui-rebuild/` folder (the main page needs its styles and fonts). Never commit any secret apart from the public anon key, which is designed to be public.
+2. In the repository, open **Settings → Pages**.
+3. Choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
+4. Wait for GitHub Pages to publish. The URL looks like `https://YOUR-USERNAME.github.io/REPOSITORY/`.
+5. After an update, phones may need one refresh (or closing and reopening the installed app) to show the new version.
 
 ## 3. How it works
-- Worker signs in, enters account balances and optional transaction details, then submits.
-- Owner sees submitted entries and can approve (locks the entry) or request correction with a remark.
-- Worker sees the remark and can edit/resubmit the same entry.
-- Owner can reopen an approved entry for correction.
-- `entry_history` records status transitions.
+**Worker**
+- Signs in and enters the day's closing balances. The total and the change since the start of the day update live.
+- Pastes the SBI, MP Online and Fino transaction histories and submits for approval.
+- Sees a month calendar (approved / pending / correction / missed / off days). When the owner sends an entry back, the worker edits and resubmits it.
+- Logs money lent or borrowed and marks it returned ("Today" or the previous working day). Sees open loans and a monthly target card.
 
-## Important notes before live use
-- The UI is a starter implementation, not an audited accounting product. Test it with sample data and compare totals against your current sheet before relying on it.
-- The total is the sum of SBI + MP Online + Fino + Cash. Confirm this matches your accounting method.
-- The screenshots show transaction text/details but do not fully establish the exact meaning of every transaction field. The website stores transaction details as notes rather than attempting to parse individual transfers.
-- Test worker and owner accounts separately. Verify that workers cannot see another worker's entries and cannot edit approved entries.
-- Keep a regular CSV export from Supabase as a backup. Free plans do not mean unlimited storage or guaranteed uptime.
-- The website requires internet access to sign in and save; offline entry/sync is not included in this first version.
+**Owner**
+- **Today:** what needs attention (approvals, returned money to confirm, rent due, tasks), plus key numbers across all businesses.
+- **Business:** calendar with off days, a review of each entry (comparison, profit estimate, pasted history, AI check, profit taken), approve / request correction / reopen, a dashboard, Money in / out, expenses, the ₹10k float, and small businesses.
+- **Rent:** rentals, monthly payments, and payment screenshots.
+- **Grow:** big goal, ideas with votes and tasks, and a 3-year plan.
+- **Settings:** language, worker-screen preview, sign out, backup download and deletion of old data.
+- `entry_history` records every status change.
+
+## 4. Development and tests
+The automated tests run the real `app.js` against sample data in Chrome. They never touch the live database.
+```bash
+cd ui-rebuild
+npm install          # test tools only (Playwright, axe-core)
+npm run serve        # open http://localhost:8080/
+npm test             # contract check + browser checks + accessibility scan
+```
+Last result (18 Dec 2026): every element `app.js` needs is present on the page, 106 of 106 browser checks passed at phone, tablet and desktop sizes, and the accessibility scan (WCAG 2.1 AA) found no problems. See `ui-rebuild/README.md` for the full report and `ui-rebuild/docs/` for the architecture, screen, API and component documentation.
+
+## Changelog
+- **18 Dec 2026:** New design (shadcn-admin style) at the same address. The old page is kept as `classic.html`. Documentation and automated tests added in `ui-rebuild/`. `app.js` is unchanged.
+- **Earlier:** see the git history (Money tab, rent, growth, 3-year plan, AI checks, backup & reset, off days, and more).
+
+## Important notes for live use
+- This is not an audited accounting product. Compare its totals with your own records, especially after changes.
+- The total is SBI + MP Online + Fino + Cash. Profit figures are estimates calculated from the daily balances (see Dashboard → "How it is calculated").
+- Transaction histories are stored as pasted text; they are not parsed into individual transfers.
+- Test the worker and owner accounts separately. Check that the worker cannot see other workers' entries or edit approved entries.
+- Download a backup regularly (Settings → Backup & reset). Free plans do not offer unlimited storage or guaranteed uptime.
+- The app needs internet access to sign in and save. It shows a notice when the phone is offline; offline entry and sync are not included.
