@@ -1,6 +1,7 @@
 // Contract test (Node only, no dependencies).
-// 1. Every hook in the original index.html that ../app.js or ../i18n.js uses must exist in ui-rebuild/index.html.
-// 2. The original repository files must be unchanged (compared with git HEAD), and nothing new may exist outside ui-rebuild/.
+// 1. Every hook in the original shell (classic.html, the old index.html) that app.js / i18n.js uses must exist in the live index.html.
+// 2. Apart from index.html (now the new shell) and classic.html (the old shell kept as a fallback), every original file
+//    must still match the last commit before the rebuild (BASE), and nothing else new may exist outside ui-rebuild/.
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const ui = path.resolve(here, '..');
 const root = path.resolve(ui, '..');
 const read = f => readFileSync(path.join(root, f), 'utf8');
-const orig = read('index.html'), next = read('ui-rebuild/index.html'), app = read('app.js'), i18n = read('i18n.js');
+const BASE = 'c6c5d22';
+const orig = read('classic.html'), next = read('index.html'), app = read('app.js'), i18n = read('i18n.js');
 let fail = 0; const ok = m => console.log('  ✓ ' + m), bad = m => { fail++; console.log('  ✗ ' + m); };
 
 console.log('DOM contract');
@@ -34,7 +36,7 @@ for (const a of ['data-opanel', 'data-wpanel']) {
 }
 const cls = (s, c) => (s.match(new RegExp(`class="[^"]*\\b${c}\\b`, 'g')) || []).length;
 for (const c of ['tab', 'gtab', 'paste']) cls(orig, c) === cls(next, c) ? ok(`.${c} elements: ${cls(next, c)}`) : bad(`.${c} count differs (${cls(orig, c)} → ${cls(next, c)})`);
-const scriptOrderOk = /\.\.\/config\.js[\s\S]*\.\.\/i18n\.js[\s\S]*supabase-js@2[\s\S]*\.\.\/app\.js/.test(next);
+const scriptOrderOk = /"config\.js[\s\S]*"i18n\.js[\s\S]*supabase-js@2[\s\S]*"app\.js/.test(next);
 scriptOrderOk ? ok('engine scripts load in order: config → i18n → supabase → app') : bad('script order wrong');
 
 // Static text must still match i18n keys so Hindi keeps working.
@@ -46,13 +48,13 @@ const allowed = new Set(['👁 Worker view', '⟳ Refresh']); // split into icon
 const realLost = lost.filter(t => !allowed.has(t));
 realLost.length ? bad('translated strings lost: ' + realLost.join(' | ')) : ok(`${origTr.size} translated strings kept (${lost.length} moved to i18n-extra)`);
 
-console.log('Original repository untouched');
-try {
-  execSync('git diff --quiet HEAD -- . ":(exclude)ui-rebuild"', { cwd: root, stdio: 'pipe' });
-  ok('no tracked file outside ui-rebuild/ differs from git HEAD');
-} catch { bad('tracked files changed outside ui-rebuild/: ' + execSync('git diff --name-only HEAD -- . ":(exclude)ui-rebuild"', { cwd: root }).toString().trim()); }
-const untracked = execSync('git ls-files --others --exclude-standard', { cwd: root }).toString().split('\n').filter(f => f && !f.startsWith('ui-rebuild/'));
-untracked.length ? bad('new files outside ui-rebuild/: ' + untracked.join(', ')) : ok('no new files outside ui-rebuild/');
+console.log('Original repository untouched (compared with ' + BASE + ')');
+const sh = c => execSync(c, { cwd: root }).toString();
+sh(`git show ${BASE}:index.html`) === orig ? ok('classic.html is byte-for-byte the original index.html') : bad('classic.html differs from the original index.html');
+const changed = sh(`git diff --name-only ${BASE} -- . ":(exclude)ui-rebuild"`).split('\n').filter(f => f && f !== 'index.html' && f !== 'classic.html');
+changed.length ? bad('original files changed: ' + changed.join(', ')) : ok('every other original file matches ' + BASE);
+const untracked = sh('git ls-files --others --exclude-standard').split('\n').filter(f => f && !f.startsWith('ui-rebuild/') && f !== 'classic.html');
+untracked.length ? bad('unexpected new files outside ui-rebuild/: ' + untracked.join(', ')) : ok('no unexpected new files outside ui-rebuild/');
 
 console.log(fail ? `\n${fail} check(s) failed` : '\nAll contract checks passed');
 process.exit(fail ? 1 : 0);

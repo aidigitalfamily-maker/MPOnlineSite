@@ -10,9 +10,8 @@
 ```
 ui-rebuild/
 ├── docs/                    the five documents
-├── index.html               new shell (entry point)
-├── manifest.webmanifest     PWA manifest scoped to /ui-rebuild/
-├── sw.js                    same no-cache service worker as the original
+├── index.html               redirect to the main address (the live shell is the root index.html;
+│                            the old shell is kept as root classic.html)
 ├── src/
 │   ├── styles/              tokens, base, layout, components, screens
 │   ├── enhancers/           i18n-extra, a11y, dialog, shell
@@ -56,3 +55,6 @@ Owner: ☑ Today and Needs you ☑ business switch ☑ shop strip ☑ calendar a
 - Emoji inside engine-generated text stay emoji (they are part of the strings `i18n.js` translates).
 - Engine-generated `<input>`s without an `id` get `aria-label` from their label through the enhancer instead of `for`/`id`.
 - If `app.js` later renames or adds IDs, rerun `npm run test:contract`. It lists anything missing from the new shell.
+
+## 7. Go-live (18 Dec 2026)
+At the owner's request the new shell became the root `index.html`, so the app keeps its usual address. The old shell was kept unchanged as `classic.html`. It uses the root `manifest.webmanifest` and `sw.js`, as before.

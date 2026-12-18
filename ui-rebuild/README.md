@@ -1,23 +1,23 @@
-# Family Business – rebuilt UI (`ui-rebuild/`)
+# Family Business – new design (`ui-rebuild/`)
 
-This is a new look for the shop ledger app. **The original app is not changed.** This folder adds a
-new HTML shell, a design system and accessibility helpers, and runs the **same engine** (`../app.js`,
-`../i18n.js`, `../config.js`) read-only. Every workflow, rule, validation and profit calculation is the
-original code, on the same Supabase project.
+The new design is now the **main app at the usual address** (the root `index.html`). It runs the
+**same engine** (`app.js`, `i18n.js`, `config.js`, unchanged), so every workflow, rule, validation and profit
+calculation is the original code, on the same Supabase project. This folder holds the design system,
+accessibility helpers, docs and tests. The old design is kept at **`classic.html`** as a fallback.
 
 ![before/after – worker](docs/before-after-worker.png)
 
 ## Open it
 
-| Where | URL |
+| What | URL |
 |---|---|
-| GitHub Pages (after this folder is pushed) | `https://<your-pages-site>/MPOnlineSite/ui-rebuild/` |
-| On your computer | `npm run serve`, then open http://localhost:8080/ui-rebuild/ |
+| App (new design) | `https://aidigitalfamily-maker.github.io/MPOnlineSite/` – same address as before |
+| Old design (fallback) | `https://aidigitalfamily-maker.github.io/MPOnlineSite/classic.html` |
+| On your computer | `npm run serve` in this folder, then open http://localhost:8080/ |
 
-You sign in with the same email and password. The original app at `/` keeps working as before; both
-use the same data, so you can switch between them while you try the new one.
+The sign-in and data are the same as before. `ui-rebuild/` itself now just redirects to the main address.
 
-To make the new UI the main app later, change the root `index.html` (a separate decision, not part of this rebuild).
+**To go back to the old design:** copy `classic.html` over `index.html` (they share the same engine and data).
 
 ## What changed for users
 - **Design:** a ledger-inspired system. Ink-blue app bar, marigold marker for "you are here", the day's
@@ -30,9 +30,9 @@ To make the new UI the main app later, change the root `index.html` (a separate 
 
 ## Folder layout
 ```
-index.html               shell – keeps every ID / data-* hook the engine uses
-manifest.webmanifest     installable app, scope /ui-rebuild/
-sw.js                    same no-cache service worker as the original
+../index.html            the live shell – keeps every ID / data-* hook the engine uses
+../classic.html          the original shell, unchanged, as a fallback
+index.html               redirect to the main address
 src/styles/              tokens · base · layout · components · screens
 src/enhancers/           i18n-extra · a11y · dialog · shell (no data access)
 src/assets/fonts/        Hind woff2 (Latin + Devanagari) + licence
@@ -56,7 +56,7 @@ live database: the Supabase script is replaced by `tests/mock-supabase.js` with 
 |---|---|
 | DOM contract: 87 engine IDs, 8 kinds of `data-*` hooks, panel counts, filter tabs, paste boxes, script order | ✅ all present |
 | Hindi strings from `i18n.js` still matched | ✅ 74 kept; the 2 icon buttons are translated by `i18n-extra.js` |
-| Original repository unchanged (`git diff HEAD` outside `ui-rebuild/`, no new files outside) | ✅ |
+| Original files unchanged apart from `index.html`; `classic.html` byte-identical to the old `index.html` | ✅ |
 | Browser checks (sign-in, worker entry and submit, correction, Money tab, every owner screen, approve / correction / filters, expenses, rent dialog, worker preview, Hindi) | ✅ 106 / 106 |
 | No console or page errors on any screen | ✅ |
 | Responsive: 360 / 768 / 1280 px, owner and worker, no sideways scroll, nav switches bar ↔ rail, no button under 34 px | ✅ |
@@ -74,6 +74,7 @@ live database: the Supabase script is replaced by `tests/mock-supabase.js` with 
 - Emoji inside engine text stay emoji.
 - If `app.js` changes its element IDs later, `npm run test:contract` lists what the shell needs.
 
-## Confirmation
-No original file was modified, deleted, renamed or reformatted. All new files are inside `ui-rebuild/`.
-`npm run test:contract` checks this against git.
+## What changed outside this folder
+At the owner's request the new shell replaced the root `index.html`, and the old one was kept unchanged
+as `classic.html`. No other original file was modified, deleted or renamed. `npm run test:contract` checks
+this against commit `c6c5d22` (the last commit before the rebuild).
