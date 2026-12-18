@@ -20,13 +20,11 @@ The sign-in and data are the same as before. `ui-rebuild/` itself now just redir
 **To go back to the old design:** copy `classic.html` over `index.html` (they share the same engine and data).
 
 ## What changed for users
-- **Design:** a ledger-inspired system. Ink-blue app bar, marigold marker for "you are here", the day's
-  total closed with a double rule like a ledger total, and colours that mean money in, money out, waiting or correction.
-- **Type:** Hind (Indian Type Foundry, SIL OFL), self-hosted, so English and Hindi share one typeface. It works offline and makes no Google Fonts calls.
-- **Navigation:** the owner gets a bottom bar on phones and a labelled **side rail on desktop** (≥ 900 px). The worker gets a sticky 3-part tab bar. The app bar stays at the top.
-- **Entry form:** 4 balances in one row on wide screens, a large live total, a sticky **Submit** button with its message next to it, and ruled paste boxes.
-- **Accessibility:** a skip link; ARIA state on tabs and filters; keyboard access for cards and calendar days; labels linked to every field; announced status messages; the rent sheet works as a real dialog (focus, Esc, focus return); 44 px touch targets; visible focus; reduced motion respected.
-- **Other:** an offline notice and a "busy" look on buttons while saving.
+- **Design: shadcn-admin style** ([satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin), MIT), using its light theme colours (slate), Inter font, 10 px radius, white bordered cards with a light shadow, shadcn-style buttons, inputs, tabs, badges, tables and dialog, and a white sidebar on desktop.
+- **Hindi** uses Hind's Devanagari letters next to Inter (both self-hosted, SIL OFL), so there are no Google Fonts calls.
+- **Navigation:** the owner gets a sidebar on desktop (≥ 900 px) and a bottom tab bar on phones (kept for one-handed use). The worker gets shadcn tabs.
+- **Accessibility:** a skip link, ARIA state on tabs and filters, keyboard access to cards and calendar days, linked labels, announced messages, the rent sheet as a real dialog (focus, Esc, focus return), and visible focus rings. Phones get 44 px touch targets.
+- **Not copied from shadcn-admin:** dark mode (the engine writes some colours inline), the command search, and its React components. Only its look is matched, so `app.js` keeps running unchanged.
 
 ## Folder layout
 ```

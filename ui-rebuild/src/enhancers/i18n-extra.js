@@ -8,7 +8,9 @@
     'Refresh': 'रीफ़्रेश',
     'Skip to content': 'सीधे सामग्री पर जाएँ',
     'You are offline. Changes will not be saved until the connection is back.': 'आप ऑफ़लाइन हैं। कनेक्शन वापस आने तक बदलाव सेव नहीं होंगे।',
-    'Close': 'बंद करें'
+    'Close': 'बंद करें',
+    'Shop ledger': 'दुकान का हिसाब',
+    'General': 'सामान्य'
   };
   const tr = root => {
     if (!root) return;

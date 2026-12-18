@@ -2,9 +2,9 @@
 
 /* ---------- Setup / Sign in ---------- */
 .gate{max-width:440px;margin:6vh auto 0;padding:var(--s8) var(--s6)}
-.gate>h2{border:0!important;padding:0!important;font-size:var(--fs-2xl);margin-bottom:var(--s5)!important}
-.gate-mark{width:52px;height:52px;border-radius:14px;background:var(--marigold);display:grid;place-items:center;margin-bottom:var(--s4)}
-.gate-mark svg{width:32px;height:32px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gate>h2{font-size:var(--fs-2xl)!important;font-weight:700;letter-spacing:-.025em;margin-bottom:var(--s5)!important}
+.gate-mark{width:44px;height:44px;border-radius:var(--r-sheet);background:var(--primary);display:grid;place-items:center;margin-bottom:var(--s4)}
+.gate-mark svg{width:26px;height:26px;fill:none;stroke:var(--primary-fg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .gate .btn{width:100%}
 .gate .grid{grid-template-columns:1fr}
 .gate .actions{margin-top:var(--s2)}
@@ -13,13 +13,13 @@
 .entryform .grid.bal{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (min-width:760px){.entryform .grid.bal{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .entryform .grid.bal .wide{grid-column:1/-1}
-/* The memorable moment: the day's total, closed like a ledger with a double rule. */
-.ledger-total{margin-top:var(--s2);padding:var(--s4) var(--s4) var(--s3);border:1px solid var(--rule);border-radius:var(--r-card);background:#fbfcfe}
-.ledger-total label{color:var(--text-2);font-weight:500}
-.ledger-total .totals{display:block;width:fit-content;font-size:var(--fs-3xl);border-bottom:4px double var(--ink);padding:0 var(--s1) 2px;margin-top:var(--s1)}
+/* The day's total as a shadcn stat card */
+.ledger-total{margin-top:var(--s2);padding:var(--s4) var(--s5);border:1px solid var(--border);border-radius:var(--r-sheet);background:var(--secondary)}
+.ledger-total label{color:var(--muted-fg);font-weight:500}
+.ledger-total .totals{display:block;font-size:var(--fs-3xl);margin-top:var(--s1)}
 .ledger-total #todayChange{margin-top:var(--s2)}
 #todayChange b{font-size:inherit}
-#startInfo{background:#f8fafd;border:1px solid var(--rule);border-left:4px solid var(--ink);margin-top:var(--s4)}
+#startInfo{background:var(--card);border:1px solid var(--border);margin-top:var(--s4)}
 #startInfo table{margin-bottom:var(--s2)}
 #startInfo td,#startInfo th{padding:6px var(--s2)}
 .sticky-actions{position:sticky;bottom:0;background:linear-gradient(transparent,var(--paper) 30%);padding:var(--s4) 0 calc(var(--s2) + env(safe-area-inset-bottom));margin-bottom:calc(-1 * var(--s2));z-index:2}
@@ -41,14 +41,14 @@
 .backday small{width:100%;text-align:right;color:var(--text-2)}
 .backday .btn{min-height:40px;padding:0 var(--s3)}
 #wScore:empty{display:none}
-.target{background:var(--owner-soft);border:1px solid var(--owner-line);border-radius:var(--r-card);padding:var(--s3) var(--s4)}
+.target{background:var(--card);border:1px solid var(--border);border-radius:var(--r-sheet);padding:var(--s3) var(--s4)}
 .target b{color:var(--ink)}
-.bestday{margin-top:var(--s3);background:var(--marigold-soft);border:1px solid #f2d79c;border-radius:var(--r-card);padding:var(--s3) var(--s4)}
+.bestday{margin-top:var(--s3);background:var(--wait-soft);border:1px solid var(--wait-line);border-radius:var(--r-card);padding:var(--s3) var(--s4)}
 
 /* ---------- Calendar ---------- */
 .calnav{display:flex;align-items:center;gap:var(--s2)}
-.calnav b{min-width:9.5em;text-align:center;color:var(--ink)}
-.calnav .btn{width:40px;min-height:40px;padding:0;font-size:var(--fs-xl)}
+.calnav b{min-width:9.5em;text-align:center;font-size:var(--fs-sm);font-weight:500}
+.calnav .btn{width:34px;min-height:34px;padding:0;font-size:var(--fs-lg)}
 .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .calgrid .dow{font-size:var(--fs-xs);color:var(--text-2);text-align:center;font-weight:600;padding:2px 0 4px}
 .cday{position:relative;border-radius:var(--r-ctl);min-height:52px;padding:4px 2px;font-size:var(--fs-xs);display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -62,7 +62,7 @@
 .cday.off{background:#eceef3;color:#596274}
 .cday.wait{background:var(--paper);border:1px dashed #a9b4c8;color:var(--text-2)}
 .cday.empty{background:none}
-.cday.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.cday.today{box-shadow:inset 0 0 0 2px var(--primary)}
 .cday[data-id]:hover,.cday[data-off]:hover{filter:brightness(.96)}
 .cday.nohist::after{content:'';position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--out)}
 .calleg{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin-top:var(--s3);font-size:var(--fs-xs);color:var(--text-2)}
@@ -70,7 +70,7 @@
 @media (max-width:420px){.cday{min-height:46px}.cday small{font-size:9.5px}}
 
 /* ---------- Owner: Today ---------- */
-.gcard{border:1px solid var(--rule);border-radius:var(--r-card);padding:var(--s4);margin-bottom:var(--s3);background:var(--paper)}
+.gcard{border:1px solid var(--border);border-radius:var(--r-sheet);padding:var(--s4) var(--s5);margin-bottom:var(--s3);background:var(--card);box-shadow:var(--lift)}
 .gcard.gbad{background:var(--out-soft);border-color:var(--out-line)}
 .pstat{border-left-width:4px}
 .pstat.good{background:var(--in-soft);border-color:var(--in-line);border-left-color:var(--in)}
@@ -80,8 +80,8 @@
 .kmonth{font-size:var(--fs-xs);font-weight:600;color:var(--text-2)}
 .pstat .kmonth{margin-bottom:var(--s1)}
 .kpis{display:flex;flex-direction:column;gap:var(--s2);margin-bottom:var(--s2)}
-.kpi{display:flex;align-items:center;gap:var(--s3);border:1px solid var(--rule);border-radius:var(--r-card);padding:var(--s3) var(--s4);background:var(--paper);cursor:pointer;min-height:60px;transition:border-color .15s var(--ease)}
-.kpi:hover,.kbox:hover,.biz:hover{border-color:#a9b8da}
+.kpi{display:flex;align-items:center;gap:var(--s3);border:1px solid var(--border);border-radius:var(--r-sheet);box-shadow:var(--lift);padding:var(--s3) var(--s4);background:var(--paper);cursor:pointer;min-height:60px;transition:border-color .15s var(--ease)}
+.kpi:hover,.kbox:hover,.biz:hover{background:var(--secondary)}
 .kpi>div:first-child{flex:1;min-width:0}
 .kpi b{font-size:var(--fs-md)}
 .kpi small{display:block;color:var(--text-2);font-size:var(--fs-xs);margin-top:2px}
@@ -89,15 +89,15 @@
 .kv.up{color:var(--in)!important}.kv.down{color:var(--out)!important}
 .kpi .chev{color:#9aa4b5;font-size:22px}
 .kbox2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--s2);margin-bottom:var(--s2)}
-.kbox{border:1px solid var(--rule);border-radius:var(--r-card);padding:var(--s3) var(--s4);background:var(--paper);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.kbox{border:1px solid var(--border);border-radius:var(--r-sheet);box-shadow:var(--lift);padding:var(--s3) var(--s4);background:var(--paper);cursor:pointer;display:flex;flex-direction:column;gap:2px}
 .kbox b{font-size:var(--fs-md)}
 .kbox small{color:var(--text-2);font-size:var(--fs-xs)}
 .kbox .kv{font-weight:700;font-size:var(--fs-2xl);margin-top:2px;color:var(--ink)}
 .bizcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s2);margin-top:var(--s3)}
-.biz{border:1px solid var(--rule);border-radius:var(--r-card);padding:var(--s3) var(--s4);background:var(--paper);cursor:pointer}
+.biz{border:1px solid var(--border);border-radius:var(--r-sheet);box-shadow:var(--lift);padding:var(--s3) var(--s4);background:var(--paper);cursor:pointer}
 .biz .totals{font-size:var(--fs-xl)}
 /* Needs-you list */
-.tgroup{border:1px solid var(--rule);border-radius:var(--r-card);padding:var(--s1) var(--s4);margin-bottom:var(--s3);background:var(--paper)}
+.tgroup{border:1px solid var(--border);border-radius:var(--r-sheet);padding:var(--s1) var(--s5);margin-bottom:var(--s3);background:var(--card);box-shadow:var(--lift)}
 .thead{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s3) 0 var(--s1);flex-wrap:wrap}
 .thead b{color:var(--ink)}
 .thead .btn{min-height:38px;font-size:var(--fs-sm)}
@@ -112,7 +112,7 @@
 .soon{opacity:.9}
 .soon .todo{padding:var(--s2) 0}
 .soon .tx{font-size:var(--fs-sm)!important}
-.alldone{text-align:center;padding:var(--s5);color:var(--in);font-weight:600;background:var(--in-soft);border-radius:var(--r-card)}
+.alldone{text-align:center;padding:var(--s5);color:var(--in);font-weight:500;background:var(--in-soft);border:1px solid var(--in-line);border-radius:var(--r-sheet)}
 
 /* Shop strip at the top of every Business sub-tab */
 .panel.shophead{padding:0;background:transparent;border:0;margin-bottom:var(--s3)}
@@ -121,8 +121,8 @@
 /* ---------- Owner: review, dashboard, float ---------- */
 #review>.toolbar b{color:var(--ink)}
 #rvPick{width:auto;min-height:40px;padding:6px 10px}
-.split{border:1px solid var(--rule);border-radius:var(--r-card);padding:var(--s4);background:#fbfcfe}
-.split>.totals{font-size:var(--fs-3xl);display:inline-block;border-bottom:4px double var(--ink);padding-bottom:2px}
+.split{border:1px solid var(--border);border-radius:var(--r-sheet);padding:var(--s5);background:var(--card);box-shadow:var(--lift)}
+.split>.totals{font-size:var(--fs-3xl)}
 .splitrow{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s3)}
 .splitrow>div{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-ctl);padding:var(--s2) var(--s3);display:flex;flex-direction:column;min-width:0}
 .splitrow b{font-size:var(--fs-lg);color:var(--ink)}

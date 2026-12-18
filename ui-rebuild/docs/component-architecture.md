@@ -27,6 +27,9 @@ same engine"** (decided in chat on 18 Dec 2026):
   static shell and add about 100 KB with two visual systems side by side. A small custom design system
   (~40 KB unminified CSS, no runtime dependencies) styles both. Web Awesome is still a good choice for a future full rewrite.
 
+## 1b. Visual style (18 Dec 2026)
+The owner asked for the look of **shadcn-admin** (React + Tailwind + shadcn/ui, MIT). Its theme (`src/styles/theme.css`, oklch) was converted to hex tokens in `tokens.css`, and its component rules (Card, Button, Input, Tabs, Badge, Table, Sheet, Sidebar) were recreated in plain CSS for the class names the engine writes. A React rewrite was offered and declined because of the risk to the money calculations.
+
 ## 2. Layers
 
 ```
