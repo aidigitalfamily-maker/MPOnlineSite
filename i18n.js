@@ -152,7 +152,7 @@
     "Shop's own money": 'दुकान का अपना पैसा', 'Above float (profit)': 'फ़्लोट से ऊपर (मुनाफ़ा)', 'Above float': 'फ़्लोट से ऊपर',
     'Money in / out': 'पैसे लेन-देन', 'Non-owner': 'बाहरी व्यक्ति', 'Owner': 'मालिक', 'Shop gave money': 'दुकान ने पैसे दिए', 'Shop took money': 'दुकान ने पैसे लिए',
     'Owner took money': 'मालिक ने पैसे लिए', 'Owner put money in': 'मालिक ने पैसे डाले', 'Add a record': 'रिकॉर्ड जोड़ें', '+ Add record': '+ रिकॉर्ड जोड़ें',
-    'Mark paid back': 'वापस कर दिया', 'Open': 'बाकी', 'Confirm': 'पुष्टि करें',
+    'Mark paid back': 'वापस कर दिया', 'Confirm': 'पुष्टि करें',
     'People owe shop': 'लोगों से लेना है', 'Shop owes people': 'लोगों को देना है', 'Shop owes owner': 'मालिक को देना है', 'Owner owes shop': 'मालिक से लेना है',
     'given, not returned': 'दिए, वापस नहीं मिले', 'taken, not paid back': 'लिए, वापस नहीं किए', 'owner put in': 'मालिक ने डाले', 'owner took, to put back': 'मालिक ने लिए, वापस डालने हैं',
     'Owed to shop': 'दुकान को मिलने हैं', 'Shop owes': 'दुकान को देने हैं', '🏦 Money in / out': '🏦 पैसे आए / गए',
