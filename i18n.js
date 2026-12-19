@@ -8,7 +8,7 @@
     'Daily balances · review · approval': 'दैनिक बैलेंस · जाँच · मंज़ूरी',
     'Sign out': 'साइन आउट', 'Sign in': 'साइन इन', 'Email': 'ईमेल', 'Password': 'पासवर्ड',
     'Signing in…': 'साइन इन हो रहा है…', 'Signed in.': 'साइन इन हो गया।',
-    'Hello': 'नमस्ते', 'Last month': 'पिछला महीना', 'To do today': 'आज के काम', 'earned, before bills': 'कमाई, खर्च से पहले', 'entered': 'भरा हुआ', 'estimate': 'अंदाज़ा', 'all paid': 'सबने दे दिया', 'rest due at month end': 'बाकी महीने के अंत में', 'On pace for about': 'इस रफ़्तार से लगभग', 'this month': 'इस महीने', 'Businesses': 'व्यापार', 'of the goal': 'लक्ष्य का', 'plan expected': 'प्लान में था', 'Namaste': 'नमस्ते', 'Owner dashboard': 'मालिक डैशबोर्ड', 'Worker dashboard': 'कर्मचारी डैशबोर्ड',
+    'Hello': 'नमस्ते', 'Last month': 'पिछला महीना', 'To do': 'आज के काम', 'Month just started': 'महीना अभी शुरू हुआ', 'To do today': 'आज के काम', 'earned, before bills': 'कमाई, खर्च से पहले', 'entered': 'भरा हुआ', 'estimate': 'अंदाज़ा', 'all paid': 'सबने दे दिया', 'rest due at month end': 'बाकी महीने के अंत में', 'On pace for about': 'इस रफ़्तार से लगभग', 'this month': 'इस महीने', 'Businesses': 'व्यापार', 'of the goal': 'लक्ष्य का', 'plan expected': 'प्लान में था', 'Namaste': 'नमस्ते', 'Owner dashboard': 'मालिक डैशबोर्ड', 'Worker dashboard': 'कर्मचारी डैशबोर्ड',
     '+ New daily entry': '+ नई दैनिक एंट्री', 'Daily balance entry': 'दैनिक बैलेंस एंट्री',
     'Correct and resubmit entry': 'सुधार कर दोबारा भेजें',
     'Entry date': 'एंट्री की तारीख', 'Date': 'तारीख',
