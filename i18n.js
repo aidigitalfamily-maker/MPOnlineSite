@@ -8,7 +8,7 @@
     'Daily balances · review · approval': 'दैनिक बैलेंस · जाँच · मंज़ूरी',
     'Sign out': 'साइन आउट', 'Sign in': 'साइन इन', 'Email': 'ईमेल', 'Password': 'पासवर्ड',
     'Signing in…': 'साइन इन हो रहा है…', 'Signed in.': 'साइन इन हो गया।',
-    'Hello': 'नमस्ते', 'Owner dashboard': 'मालिक डैशबोर्ड', 'Worker dashboard': 'कर्मचारी डैशबोर्ड',
+    'Hello': 'नमस्ते', 'Namaste': 'नमस्ते', 'Owner dashboard': 'मालिक डैशबोर्ड', 'Worker dashboard': 'कर्मचारी डैशबोर्ड',
     '+ New daily entry': '+ नई दैनिक एंट्री', 'Daily balance entry': 'दैनिक बैलेंस एंट्री',
     'Correct and resubmit entry': 'सुधार कर दोबारा भेजें',
     'Entry date': 'एंट्री की तारीख', 'Date': 'तारीख',
